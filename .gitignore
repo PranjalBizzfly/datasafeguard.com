@@ -1,0 +1,10 @@
+.research/
+node_modules/
+.next/
+.next-qa/
+.scratch/
+.vercel/
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* Brand tokens from datasafeguard.ullaa.com: logo gradient --b1 #16B89A (teal) → --b3 #6366F1 (indigo), --b2 #1577C8 (blue).
+   "sky" is the primary accent token (buttons, links); names kept so existing utilities keep working. Dark is the default. */
+@theme {
+  --color-bg: #0A0E16;
+  --color-srf: #121A28;
+  --color-srf2: #18212F;
+  --color-txt: #E8EDF5;
+  --color-mut: #9AA6B8;
+  --color-faint: #808BA0;
+  --color-hair: color-mix(in srgb, var(--color-txt) 8%, transparent);
+  --color-sky: #2DD4BF;
+  --color-teal: #16B89A;
+  --color-indigo: #818CF8;
+  --color-green: #34D399;
+  --color-brand: #6366F1;
+  --color-err: #FCA5A5;
+  --color-deep1: #0F1724;
+  --color-deep2: #0C121C;
+  --color-deep3: #151B26;
+  --color-lit: #0F3A3A;
+  --color-ink: #15204A;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+:root { --shadow-deep: rgb(0 0 0 / 0.8); --glass-a: rgb(24 33 47 / 0.72); --glass-b: rgb(18 26 40 / 0.55); color-scheme: dark; }
+
+/* Light theme: same logo hues, darkened for AA contrast on white. */
+:root[data-theme="light"] {
+  --color-bg: #F6F8FB;
+  --color-srf: #FFFFFF;
+  --color-srf2: #EEF2F7;
+  --color-txt: #0B1220;
+  --color-mut: #475569;
+  --color-faint: #56657A;
+  --color-hair: rgb(15 23 42 / 0.10);
+  --color-sky: #0D8A75;
+  --color-teal: #0E9E86;
+  --color-indigo: #4F46E5;
+  --color-green: #059669;
+  --color-brand: #6366F1;
+  --color-err: #B91C1C;
+  --color-deep1: #DCE3EC;
+  --color-deep2: #CBD5E1;
+  --color-deep3: #E8EDF3;
+  --color-lit: #CCF3EA;
+  --color-ink: #E0E7FF;
+  --shadow-deep: rgb(15 23 42 / 0.18);
+  --glass-a: rgb(255 255 255 / 0.85);
+  --glass-b: rgb(255 255 255 / 0.7);
+  color-scheme: light;
+}
+:root[data-theme="light"] .btn-on-accent, :root[data-theme="light"] .bg-sky.text-bg { color: #fff; }
+.theme-moon { display: none; }
+:root[data-theme="light"] .theme-sun { display: none; }
+:root[data-theme="light"] .theme-moon { display: block; }
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-bg); color: var(--color-txt); -webkit-font-smoothing: antialiased; transition: background-color .25s, color .25s; }
+::selection { background: color-mix(in srgb, var(--color-sky) 30%, transparent); }
+:focus-visible { outline: 2px solid var(--color-sky); outline-offset: 2px; border-radius: 6px; }
+
+.grad-text { background: linear-gradient(90deg, var(--color-sky), var(--color-indigo)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glow { background: radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--color-brand) 28%, transparent), transparent 70%); }
+.grid-bg { background-image: linear-gradient(var(--color-hair) 1px, transparent 1px), linear-gradient(90deg, var(--color-hair) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at top, #000 30%, transparent 75%); }
+
+.prose-ds p { color: var(--color-mut); line-height: 1.8; margin: 0 0 1.1rem; font-size: 1.0625rem; }
+.prose-ds h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; margin: 3rem 0 0.9rem; color: var(--color-txt); scroll-margin-top: 6rem; }
+.prose-ds ul { margin: 0 0 1.25rem; padding: 1rem 1.25rem 1rem 2.25rem; list-style: disc; color: var(--color-mut); border: 1px solid var(--color-hair); border-radius: 14px; background: color-mix(in srgb, var(--color-srf) 60%, transparent); }
+.prose-ds li { margin: 0.4rem 0; line-height: 1.65; }
+.prose-ds li::marker { color: var(--color-teal); }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(180deg); }
+
+/* ───────── 3D design layer ───────── */
+
+/* Ambient page background: layered depth, CSS only (no WebGL). */
+.ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; transform: translateZ(0); background: radial-gradient(420px 420px at 0% 62%, color-mix(in srgb, var(--color-brand) 22%, transparent), transparent 70%), radial-gradient(380px 380px at 100% 18%, color-mix(in srgb, var(--color-teal) 10%, transparent), transparent 70%), radial-gradient(1200px 700px at 85% -10%, color-mix(in srgb, var(--color-brand) 16%, transparent), transparent 60%), radial-gradient(900px 600px at -10% 30%, color-mix(in srgb, var(--color-teal) 06%, transparent), transparent 60%), var(--color-bg); }
+.ambient::before { content: ""; position: absolute; inset: -50% -50% 0; background-image: linear-gradient(color-mix(in srgb, var(--color-sky) 05%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-sky) 05%, transparent) 1px, transparent 1px); background-size: 64px 64px; transform: perspective(900px) rotateX(62deg) translateY(30%); transform-origin: top; mask-image: linear-gradient(to top, #000 0%, transparent 55%); will-change: transform; }
+
+
+/* Glass surfaces */
+.glass { background: linear-gradient(180deg, var(--glass-a), var(--glass-b)); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border: 1px solid color-mix(in srgb, var(--color-txt) 8%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-txt) 5%, transparent); }
+
+/* Depth cards with perspective tilt (vars set by MotionRoot on pointer move) */
+.depth { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; box-shadow: 0 1px 0 color-mix(in srgb, var(--color-txt) 4%, transparent) inset, 0 20px 40px -24px var(--shadow-deep); }
+.depth::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(400px circle at var(--mx) var(--my), color-mix(in srgb, var(--color-sky) 10%, transparent), transparent 45%); opacity: 0; transition: opacity .25s; }
+.depth:hover { border-color: color-mix(in srgb, var(--color-sky) 35%, transparent); box-shadow: 0 1px 0 color-mix(in srgb, var(--color-txt) 6%, transparent) inset, 0 30px 60px -28px color-mix(in srgb, var(--color-brand) 55%, transparent); }
+.depth:hover::after { opacity: 1; }
+.depth .lift { transform: translateZ(28px); }
+
+/* Scroll reveal */
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media print { .js [data-reveal] { opacity: 1 !important; transform: none !important; } .ambient, canvas { display: none !important; } }
+
+/* Hero intro sequence (CSS, runs once; never blocks content) */
+/* The H1 (usually the LCP element) is painted at full opacity from frame one and only slides in, so the
+   animation never delays Largest Contentful Paint. Secondary text fades in quickly after it. */
+.intro-1, .intro-3 { animation: intro .6s cubic-bezier(.2,.7,.2,1) both; }
+.intro-2 { animation: intro-slide .7s cubic-bezier(.2,.7,.2,1) both; }
+.intro-3 { animation-delay: .12s; }
+@keyframes intro { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes intro-slide { from { transform: translateY(12px); } to { transform: none; } }
+
+/* SVG data-flow dashes, orbit and pulse */
+.flow { stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -32; } }
+.orbit { animation: orbit 24s linear infinite; transform-origin: center; transform-box: fill-box; }
+.orbit-rev { animation: orbit 32s linear infinite reverse; transform-origin: center; transform-box: fill-box; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.pulse { animation: pulse 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes pulse { 50% { opacity: .55; transform: scale(1.06); } }
+.float { animation: float 7s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+
+/* Isometric scene helpers for CSS-3D illustrations */
+.iso { transform: rotateX(58deg) rotateZ(-45deg); transform-style: preserve-3d; }
+.scene { perspective: 1200px; }
+
+/* Reading progress */
+.progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--color-sky), var(--color-teal)); z-index: 60; }
+
+/* Accessibility: honour reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+  .depth { transform: none !important; }
+}
+
+/* Long unbroken tokens (URLs, connection strings, hashes) must wrap instead of causing horizontal scroll. */
+body { overflow-wrap: break-word; }
+.prose-ds, .prose-ds li, details p, h1 { overflow-wrap: anywhere; }
+
+/* Site-wide content width: 1500px of content with fixed side gutters. Used by Container and the header (not the footer). */
+.site-container { width: 100%; max-width: calc(1500px + 48px); margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 640px) { .site-container { padding-inline: 24px; } }
