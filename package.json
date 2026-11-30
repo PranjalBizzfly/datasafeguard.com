@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:salesforge": "node --test src/lib/salesforge/sender.test.ts",
+    "salesforge:test-lead": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/salesforge-test-lead.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

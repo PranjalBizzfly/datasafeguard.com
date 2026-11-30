@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { CountrySelect } from "./CountrySelect";
 import { DEFAULT_COUNTRY } from "@/lib/countries";
+import { salesforgeTracking } from "@/lib/salesforge/tracking";
 import { CONTACT_FIELDS, PLAN_OPTIONS, validateAll, validateField, type ContactField, type ContactValues } from "@/lib/contact-validation";
 
 type Status = { status: "idle" | "sending" | "sent" | "error"; error?: string };
@@ -39,7 +40,7 @@ export function ContactForm() {
     setS({ status: "sending" });
     const honeypot = (form.current?.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
     try {
-      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...v, website: honeypot }) });
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...v, website: honeypot, tracking: salesforgeTracking() }) });
       const j = await r.json();
       if (r.ok && j.ok) { setS({ status: "sent" }); setV(EMPTY); setTouched({}); setSubmitted(false); return; }
       setServerErrors(j.errors ?? {});
@@ -53,7 +54,7 @@ export function ContactForm() {
     el?.focus();
   };
 
-  if (s.status === "sent") return <div role="status" className="rounded-2xl border border-green/40 bg-green/10 p-6 text-green">Thanks, your message has been delivered to our team.</div>;
+  if (s.status === "sent") return <div role="status" className="rounded-2xl border border-green/40 bg-green/10 p-6 text-green">Thanks, we have received your message. Our team will get back to you soon.</div>;
 
   const field = "mt-1 w-full rounded-xl border bg-bg px-4 py-3 text-txt placeholder:text-faint focus:outline-none";
   const cls = (f: ContactField) => `${field} ${errorFor(f) ? "border-err focus:border-err" : "border-hair focus:border-sky"}`;

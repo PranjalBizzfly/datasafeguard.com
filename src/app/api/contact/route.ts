@@ -1,8 +1,20 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { CONTACT_FIELDS, validateAll, type ContactValues } from "@/lib/contact-validation";
 import { countryByCode } from "@/lib/countries";
+import { sendLeadToSalesforge, type SendOptions, type Tracking } from "@/lib/salesforge/sender";
+
+/**
+ * Contact form → Salesforge inbound webhook (form id "contact" in src/lib/salesforge/forms.ts).
+ * The visitor gets their answer first; the lead is sent afterwards in the background (after()).
+ * Serverless time limit: retries are in memory and must finish inside this function's maxDuration, so the retry
+ * window is shortened to fit 60 s: 1 try + 3 retries after 1 s, 5 s, 10 s, at most 10 s each (worst case ≈ 56 s).
+ * A lead that still is not delivered is logged in full ("Salesforge lead NOT delivered …") and can be resent.
+ */
+export const maxDuration = 60;
+const SEND: SendOptions = { retries: 3, delaysMs: [1000, 5000, 10000], timeoutMs: 10_000 };
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const obj = (v: unknown) => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -15,18 +27,14 @@ export async function POST(req: Request) {
   const errors = validateAll(data);
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, error: "Please check the highlighted fields.", errors }, { status: 422 });
 
-  const hook = process.env.CONTACT_WEBHOOK_URL;
-  if (!hook) {
-    // No delivery configured yet: accept the enquiry and log it on the server.
-    console.log("[contact] enquiry received", { ...data, at: new Date().toISOString() });
-    return NextResponse.json({ ok: true });
-  }
+  // Values the server has checked. The phone becomes international (+<dial code><number>) from the country picker.
   const c = countryByCode(data.country)!;
-  try {
-    const r = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, phoneE164: `+${c.dial}${data.phone}`, source: "website-contact", at: new Date().toISOString() }) });
-    if (!r.ok) throw new Error(String(r.status));
-  } catch {
-    return NextResponse.json({ ok: false, error: "We couldn't deliver your message. Please try again shortly." }, { status: 502 });
-  }
+  const values = { ...data, phone: `+${c.dial}${data.phone}` };
+  const t = obj(body.tracking), page = obj(t.page), utm = obj(t.utm);
+  const tracking: Tracking = {
+    page: { url: clean(page.url, 2000), title: clean(page.title, 200) },
+    utm: Object.fromEntries(["source", "medium", "campaign", "term", "content"].map((k) => [k, clean(utm[k], 200)])),
+  };
+  after(() => sendLeadToSalesforge("contact", values, tracking, SEND).then(() => undefined));
   return NextResponse.json({ ok: true });
 }
