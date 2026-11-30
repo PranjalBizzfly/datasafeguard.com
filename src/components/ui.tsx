@@ -1,6 +1,6 @@
 import { TypeText } from "./motion/TypeText";
 import Link from "next/link";
-import { ChevronDown, ChevronRight, ArrowRight, CalendarClock, Timer, Boxes, LockKeyhole, UserCog, BellRing, Database, GitBranch, Cloud, HardDrive, type LucideIcon } from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronRight, ArrowRight, CalendarClock, Timer, Boxes, LockKeyhole, UserCog, BellRing, Database, GitBranch, Cloud, HardDrive, type LucideIcon } from "lucide-react";
 import type { FAQ, Section } from "@content/types";
 import { SIGNUP_URL } from "@content/core";
 import { SITE_URL } from "@/lib/site";
@@ -168,14 +168,47 @@ export function CTA({ title = "Protect your data today", sub = "Set up your firs
 }
 
 /** Long-form expansion block for product/static pages (content/extra/core-*.ts). */
-export function ExtraContent({ path }: { path: string }) {
+/** A page's own FAQs plus its expansion FAQs, de-duplicated, for pages that render one combined FAQ list. */
+export const withExtraFaqs = (path: string, own: FAQ[]): FAQ[] => {
+  const seen = new Set(own.map((f) => f.q.toLowerCase()));
+  return [...own, ...(pageExtra(path)?.faqs ?? []).filter((f) => !seen.has(f.q.toLowerCase()))];
+};
+
+/** Expansion sections for a static page. Pass `faqs={false}` when the page shows its own FAQ list
+ *  (merge them with `withExtraFaqs`) so the page never ends up with two separate FAQ blocks. */
+export function ExtraContent({ path, faqs = true }: { path: string; faqs?: boolean }) {
   const x = pageExtra(path);
   if (!x) return null;
+  const n = x.sections.length;
   return (
-    <section className="border-t border-hair py-16">
-      <Container className="max-w-3xl">
-        <Sections sections={x.sections} />
-        {x.faqs && x.faqs.length > 0 && <FaqSection faqs={x.faqs} className="mt-12" />}
+    <section className="relative border-t border-hair py-12 sm:py-20">
+      <div className="glow pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+      <Container className="relative">
+        <SectionHeading center eyebrow="In Depth" title="A Closer Look" sub="The practical detail behind this page: how it works, who it suits and how to get started." />
+        {/* Each section is a numbered card; an odd last card spans the full row so the grid never ends ragged. */}
+        <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2">
+          {x.sections.map((s, i) => (
+            <article key={s.heading} data-reveal className={`depth glass group relative rounded-2xl p-6 sm:p-8 ${n % 2 === 1 && i === n - 1 ? "md:col-span-2" : ""}`}>
+              <div className="flex items-start gap-4">
+                <span className="lift grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky/20 to-brand/15 font-mono text-sm font-semibold text-sky ring-1 ring-sky/25" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3 id={slugify(s.heading)} className="pt-1.5 text-lg font-semibold leading-snug text-txt sm:text-xl">{toTitleCase(s.heading)}</h3>
+              </div>
+              <div className={`mt-5 space-y-4 text-[15px] leading-7 text-mut ${n % 2 === 1 && i === n - 1 ? "max-w-4xl" : ""}`}>
+                {s.body.map((p, j) => <p key={j}>{p}</p>)}
+              </div>
+              {s.bullets && s.bullets.length > 0 && (
+                <ul className="mt-5 grid gap-2.5 border-t border-hair pt-5 sm:grid-cols-2">
+                  {s.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2.5 text-sm leading-6 text-txt">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky" aria-hidden="true" />{b}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+        {faqs && x.faqs && x.faqs.length > 0 && <div className="mx-auto max-w-3xl"><FaqSection faqs={x.faqs} className="mt-14" /></div>}
       </Container>
     </section>
   );

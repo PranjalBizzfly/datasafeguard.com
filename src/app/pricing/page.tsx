@@ -1,7 +1,7 @@
 import { TypeText } from "@/components/motion/TypeText";
 import Link from "next/link";
 import { plans } from "@content/core";
-import { PageHero, Container, CTA, FaqSection, ExtraContent } from "@/components/ui";
+import { PageHero, Container, CTA, FaqSection, ExtraContent, withExtraFaqs } from "@/components/ui";
 import { PricingGrid } from "@/components/PricingGrid";
 import { pageMeta } from "@/lib/site";
 
@@ -24,13 +24,16 @@ export default function Page() {
           </table>
         </div>
         <p className="mt-6 text-sm text-faint">Comparing two plans? See <Link href="/compare" className="text-sky underline underline-offset-2 hover:text-teal">plan comparisons</Link>.</p>
-        <FaqSection className="mt-16" title="Pricing Questions" faqs={[
+      </Container>
+      <ExtraContent path={"/pricing"} faqs={false} />
+      {/* One FAQ list: the pricing questions plus the expansion questions. */}
+      <Container className="py-14">
+        <FaqSection title="Pricing Questions" faqs={withExtraFaqs("/pricing", [
             { q: "Do I need a credit card to start?", a: "No. The Free plan is included and needs no credit card." },
             { q: "What does Enterprise include?", a: "Enterprise is custom-priced and lists unlimited usage, SSO / SAML, and SLA & onboarding. Contact sales for a quote." },
             { q: "How do I see what I'm using?", a: "The Plan & Usage area of the app shows your plan and current usage, and storage-quota warning emails alert you as you approach the limit." },
-        ]} />
+        ])} />
       </Container>
-      <ExtraContent path={"/pricing"} />
       <CTA />
     </>
   );

@@ -3,7 +3,7 @@ import { toTitleCase } from "@content/title-case";
 import Link from "next/link";
 import { ShieldCheck, KeyRound, Building2, ScrollText, Check } from "lucide-react";
 import { features, integrations, steps, SIGNUP_URL } from "@content/core";
-import { Container, SectionHeading, Card, CTA, Icon, kindIcon, FaqSection, ExtraContent } from "@/components/ui";
+import { Container, SectionHeading, Card, CTA, Icon, kindIcon, FaqSection, ExtraContent, withExtraFaqs } from "@/components/ui";
 import { DashboardPreview } from "@/components/chrome";
 import { pageMeta } from "@/lib/site";
 import { learn } from "@/lib/content";
@@ -167,13 +167,14 @@ export default function Home() {
         </Container>
       </section>
 
+      <ExtraContent path={"/"} faqs={false} />
+
+      {/* One FAQ list: the home questions plus the expansion questions. */}
       <section className="py-10">
         <Container>
-          <FaqSection title="Questions, Answered" faqs={homeFaqs} />
+          <FaqSection title="Questions, Answered" faqs={withExtraFaqs("/", homeFaqs)} />
         </Container>
       </section>
-
-      <ExtraContent path={"/"} />
       <CTA />
     </>
   );
