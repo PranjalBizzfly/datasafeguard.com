@@ -1,3 +1,4 @@
+import { TypeText } from "@/components/motion/TypeText";
 import Link from "next/link";
 import { plans } from "@content/core";
 import { PageHero, Container, CTA, FaqSection, ExtraContent } from "@/components/ui";
@@ -11,7 +12,7 @@ export default function Page() {
     <>
       <PageHero crumbs={[{ name: "Pricing", href: "/pricing" }]} eyebrow="Pricing" title="Simple, scalable pricing" intro="Start free. Upgrade as you grow." />
       <Container className="py-16">
-        <h2 className="sr-only">Plans</h2>
+        <h2 className="sr-only"><TypeText text="Plans" /></h2>
         <PricingGrid />
         <div className="mt-16 overflow-x-auto rounded-2xl border border-hair">
           <table className="w-full min-w-[560px] text-left text-sm">

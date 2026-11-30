@@ -173,11 +173,25 @@ export const extra: Record<string, Extra> = {
           "Backups connects naturally to the rest of the Protection group: Backup History for the record, the Restore Guide for recovery, and Downloads for retrieving artifacts. For the specific controls in this area, contact sales or start a free organization to explore it.",
         ],
       },
+      {
+        heading: "Signs a backup setup needs attention",
+        body: [
+          "Most backup problems announce themselves quietly before they become serious. A job that used to finish quickly starts taking much longer, a source that should appear every night is missing from the list, or storage use climbs faster than the data itself seems to grow. None of these is a failure yet, but each is worth investigating while there is still time, rather than discovering it during an incident.",
+          "Data Safeguard helps surface several of these signals: email alerts on failures, storage-quota warnings as usage approaches your plan limit, and a weekly digest that summarises activity. Treat the quota warning as a planning prompt. It may mean retention is longer than intended, a source has grown, or it is time to review your plan in Plan & Usage.",
+        ],
+        bullets: [
+          "Run times or sizes changing sharply without an obvious reason.",
+          "A source that no longer appears in recent jobs.",
+          "Storage-quota warnings arriving earlier than expected.",
+          "Repeated failures on the same source after a fix.",
+        ],
+      },
     ],
     faqs: [
       { q: "Does verification mean I never need to test restores?", a: "Automatic verification checks each run, but periodic restore tests are still standard good practice, because they also test your people, runbooks and target environment." },
       { q: "Who gets told when a job fails?", a: "Data Safeguard sends email alerts on failures, and members manage their own email preferences. Agree internally who is expected to act on them." },
       { q: "Which sources can jobs run against?", a: "Verified sources are MySQL, PostgreSQL, MongoDB, GitHub, DigitalOcean and Amazon S3." },
+      { q: "Should every source share the same schedule?", a: "Not necessarily. Schedules and retention are set per project, so group sources by how often their data changes and how long copies must be kept. A busy production database and a rarely changing repository can then follow different rules without compromise." },
     ],
   },
   "/product/backup-history": {

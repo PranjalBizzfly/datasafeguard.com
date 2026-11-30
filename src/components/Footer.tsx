@@ -68,7 +68,8 @@ const WHY = [
 ];
 
 /** Ecosystem site names are listed as plain text (they all live on one page, so they are not separate links). */
-const sites = (_group: string, names: string[]): L[] => names.map((n) => ({ href: "", label: n }));
+/** One page per planned subdomain: /ecosystem/<group>-ecosystem/<name>. */
+const sites = (group: string, names: string[]): L[] => names.map((n) => ({ href: `/ecosystem/${group}-ecosystem/${n.toLowerCase()}`, label: n }));
 /** Second band: five stacked columns. Reporting subdomains (sheet section 6) are intentionally excluded. */
 const BAND: Col[][] = [
   [
@@ -119,6 +120,22 @@ const D_GRID = GRID.map(dedupeCol);
 const D_WHY = WHY.map((w) => ({ ...w, t: pageName(w.href) ?? w.t })).filter((w) => once({ href: w.href, label: "" }));
 const D_SALES = once({ href: "/contact/contact-sales", label: "" });
 const D_SOLUTIONS = dedupeCol(SOLUTIONS);
+/* Balanced packing: estimate each block's height in link-rows (long labels wrap in the narrow columns),
+ * then put each block, in reading order, into whichever of the 4 middle stacks or the right column is shortest.
+ * Done at build time, so every column ends at roughly the same line with no client JS. */
+const rows = (c: Col, wrapAt: number) => 2.5 /* heading */ + 3 /* gap below block */ + (c.total ? 1.6 : 0) /* "All N" pill */ +
+  c.items.reduce((n, i) => n + (i.label.length > wrapAt ? 1.9 : 1), 0);
+const RIGHT_BASE = 2.5 + D_WHY.reduce((n, w) => n + (w.t.length > 26 ? 2.6 : 1.9), 0) + (D_SALES ? 2.2 : 0) + 2.6 + 1.5 + rows(D_SOLUTIONS, 26);
+const STACKS: { blocks: Col[]; h: number }[] = [0, 1, 2, 3].map(() => ({ blocks: [], h: 0 }));
+const GRID_RIGHT: Col[] = [];
+{
+  let rightH = RIGHT_BASE;
+  for (const c of D_GRID.filter((x) => x.items.length)) {
+    const s = STACKS.reduce((a, b) => (b.h < a.h ? b : a));
+    if (rightH < s.h) { GRID_RIGHT.push(c); rightH += rows(c, 26); }
+    else { s.blocks.push(c); s.h += rows(c, 30); }
+  }
+}
 const D_BAND = BAND.map((stack) => stack.map(dedupeCol));
 const D_BOTTOM = [["Privacy", "/legal/privacy-policy"], ["Terms", "/legal/terms-of-service"], ["Cookies", "/legal/cookies"], ["Search", "/search"]].filter(([, h]) => once({ href: h, label: "" })).map(([t, h]) => [pageName(h) ?? t, h]);
 
@@ -158,13 +175,13 @@ const PAY: { name: string; svg: React.ReactNode }[] = [
 export function Footer() {
   const card = "glass rounded-xl border border-hair";
   return (
-    <footer className="relative mt-24 border-t border-hair bg-bg">
+    <footer className="relative mt-6 sm:mt-24 border-t border-hair bg-bg">
       {/* Tagline tab on the top edge */}
       <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-px">
         <p className="whitespace-nowrap rounded-b-2xl bg-gradient-to-r from-teal to-brand px-6 py-2.5 text-sm font-semibold italic text-white shadow-[0_12px_30px_-10px_color-mix(in_srgb,var(--color-teal)_70%,transparent)] sm:px-9 sm:text-base">Back Up Everything. Secure It All.</p>
       </div>
 
-      <div className="mx-auto max-w-[1840px] px-4 pb-10 pt-24 sm:px-8 lg:px-16">
+      <div className="mx-auto max-w-[1840px] px-4 pb-10 pt-16 sm:pt-24 sm:px-8 lg:px-16">
         {/* ── Band 1: brand · directory · why ── */}
         <div className="grid items-start gap-12 xl:grid-cols-[340px_minmax(0,1fr)_230px] xl:gap-10">
           {/* Left */}
@@ -199,8 +216,10 @@ export function Footer() {
           </div>
 
           {/* Middle directory */}
-          <nav aria-label="Site directory" className="columns-1 sm:columns-2 lg:columns-4" style={{ columnGap: "2rem" }}>
-            {D_GRID.filter((c) => c.items.length).map((c) => <div key={c.title} className="mb-12 break-inside-avoid" style={{ breakInside: "avoid" }}><Block c={c} /></div>)}
+          <nav aria-label="Site directory" className="grid items-start gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {STACKS.map((s, i) => (
+              <div key={i} className="space-y-12">{s.blocks.map((c) => <Block key={c.title} c={c} />)}</div>
+            ))}
           </nav>
 
           {/* Right */}
@@ -214,10 +233,12 @@ export function Footer() {
             {D_SALES && <Link href="/contact/contact-sales" className="mt-4 flex items-center justify-center gap-2 rounded-full border border-hair py-3 text-sm font-semibold text-txt transition hover:border-sky/60">
               <span className="h-2 w-2 rounded-full bg-sky" aria-hidden="true" />{pageName("/contact/contact-sales")}<ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>}
-            <a href={LOGIN_URL} className="mt-3 flex items-center justify-between rounded-full bg-gradient-to-r from-teal to-brand px-6 py-4 font-bold uppercase tracking-wider text-white shadow-[0_14px_40px_-14px_color-mix(in_srgb,var(--color-teal)_80%,transparent)] transition hover:-translate-y-px">
+            <a href={LOGIN_URL} className="btn-fx mt-3 flex items-center justify-between rounded-full bg-gradient-to-r from-teal to-brand px-6 py-4 font-bold uppercase tracking-wider text-white shadow-[0_14px_40px_-14px_color-mix(in_srgb,var(--color-teal)_80%,transparent)] transition hover:-translate-y-px">
               Sign In<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <div className="mt-10"><Block c={D_SOLUTIONS} /></div>
+            {/* The last directory blocks live here so this column fills the height of the middle directory instead of leaving a gap. */}
+            {GRID_RIGHT.map((c) => <div key={c.title} className="mt-12"><Block c={c} /></div>)}
           </div>
         </div>
 

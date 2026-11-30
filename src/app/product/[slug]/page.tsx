@@ -1,3 +1,4 @@
+import { TypeText } from "@/components/motion/TypeText";
 import { notFound } from "next/navigation";
 import { modules } from "@content/core";
 import { PageHero, Container, Card, CTA, RelatedLinks , ExtraContent } from "@/components/ui";
@@ -23,7 +24,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
       <Container className="grid gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 space-y-8">
           <section className="glass rounded-2xl p-6" data-reveal>
-            <h2 className="text-lg font-semibold">What It Does</h2>
+            <h2 className="text-lg font-semibold"><TypeText text="What It Does" /></h2>
             <p className="mt-3 leading-relaxed text-mut">{m.summary}</p>
             {m.appSubtitle && <p className="mt-4 rounded-xl bg-srf2 p-4 text-sm text-mut"><span className="text-faint">In the app, this screen is described as: </span>“{m.appSubtitle}”</p>}
           </section>

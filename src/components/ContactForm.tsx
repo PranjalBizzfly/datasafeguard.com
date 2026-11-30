@@ -91,7 +91,7 @@ export function ContactForm() {
       <label className="block text-sm">How Can We Help?<textarea {...text("message")} required maxLength={2000} rows={5} />{msg("message")}</label>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       {s.status === "error" && s.error && <p role="alert" className="rounded-xl bg-err/10 p-3 text-sm text-err">{s.error}</p>}
-      <button type="submit" disabled={s.status === "sending"} className="w-full rounded-xl bg-sky px-5 py-3 font-medium text-bg hover:bg-teal disabled:opacity-60 sm:w-auto">{s.status === "sending" ? "Sending…" : "Contact Sales"}</button>
+      <button type="submit" disabled={s.status === "sending"} className="btn-fx w-full rounded-xl bg-sky px-5 py-3 font-medium text-bg hover:bg-teal disabled:opacity-60 sm:w-auto">{s.status === "sending" ? "Sending…" : "Contact Sales"}</button>
     </form>
   );
 }

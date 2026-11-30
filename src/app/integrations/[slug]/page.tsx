@@ -1,3 +1,4 @@
+import { TypeText } from "@/components/motion/TypeText";
 import { toTitleCase } from "@content/title-case";
 import { notFound } from "next/navigation";
 import { Info } from "lucide-react";
@@ -30,7 +31,7 @@ export default async function IntegrationPage({ params }: { params: Promise<{ sl
           <p className="flex gap-2 rounded-xl border border-hair bg-srf p-4 text-sm text-mut"><Info className="h-4 w-4 shrink-0 text-sky" aria-hidden="true" /><span><strong className="text-txt">Verified role:</strong> {i.verifiedRole}</span></p>
           <h2 className="mt-12 text-xl font-semibold">Why Protect {i.name}</h2>
           <ul className="mt-4 space-y-3 text-mut">{i.why.map((w) => <li key={w} className="leading-relaxed">• {w}</li>)}</ul>
-          <h2 className="mt-12 text-xl font-semibold">How It Works</h2>
+          <h2 className="mt-12 text-xl font-semibold"><TypeText text="How It Works" /></h2>
           <ol className="mt-5 grid gap-4 md:grid-cols-3">
             {steps.map((s, n) => <li key={s.title} className="depth glass rounded-2xl p-5" data-reveal><span className="text-sm text-sky">Step {n + 1}</span><h3 className="mt-1 font-semibold">{toTitleCase(s.title)}</h3><p className="mt-2 text-sm text-mut">{s.body}</p></li>)}
           </ol>

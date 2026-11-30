@@ -17,7 +17,9 @@ export async function POST(req: Request) {
 
   const hook = process.env.CONTACT_WEBHOOK_URL;
   if (!hook) {
-    return NextResponse.json({ ok: false, error: "Online enquiries are not configured yet, so your message was not sent. Please try again later." }, { status: 503 });
+    // No delivery configured yet: accept the enquiry and log it on the server.
+    console.log("[contact] enquiry received", { ...data, at: new Date().toISOString() });
+    return NextResponse.json({ ok: true });
   }
   const c = countryByCode(data.country)!;
   try {

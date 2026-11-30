@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "./motion.css";
 import { Header } from "@/components/chrome";
 import { Footer } from "@/components/Footer";
 import { ScrollToggle } from "@/components/ScrollToggle";

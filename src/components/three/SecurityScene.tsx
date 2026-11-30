@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -11,6 +11,19 @@ import * as THREE from "three";
  */
 export type SceneVariant = "home" | "security" | "flow";
 const BRAND = { sky: "#2DD4BF", teal: "#16B89A", indigo: "#818CF8", blue: "#1577C8" };
+/** Tracks <html data-theme> so the scene restyles live when the theme toggles. */
+function useIsLight() {
+  const [light, setLight] = useState(false);
+  useEffect(() => {
+    const el = document.documentElement;
+    const read = () => setLight(el.dataset.theme === "light");
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(el, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => mo.disconnect();
+  }, []);
+  return light;
+}
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
 
 function useShieldGeometry() {
@@ -29,7 +42,7 @@ function useShieldGeometry() {
   }, []);
 }
 
-function Particles({ count }: { count: number }) {
+function Particles({ count, light }: { count: number; light: boolean }) {
   const ref = useRef<THREE.Points>(null);
   const geo = useMemo(() => {
     const p = new Float32Array(count * 3);
@@ -51,12 +64,12 @@ function Particles({ count }: { count: number }) {
   });
   return (
     <points ref={ref} geometry={geo}>
-      <pointsMaterial size={0.025} color={BRAND.sky} transparent opacity={0} depthWrite={false} sizeAttenuation />
+      <pointsMaterial size={0.025} color={light ? "#0D8A75" : BRAND.sky} transparent opacity={0} depthWrite={false} sizeAttenuation />
     </points>
   );
 }
 
-function Network({ nodes }: { nodes: number }) {
+function Network({ nodes, light }: { nodes: number; light: boolean }) {
   const group = useRef<THREE.Group>(null);
   const { points, lines } = useMemo(() => {
     const pts: THREE.Vector3[] = [];
@@ -77,25 +90,25 @@ function Network({ nodes }: { nodes: number }) {
     group.current.scale.setScalar(0.85 + 0.15 * k);
     group.current.children.forEach((c) => {
       const m = (c as THREE.Mesh | THREE.LineSegments).material as THREE.Material & { opacity: number };
-      m.opacity = (c.type === "LineSegments" ? 0.22 : 0.9) * k;
+      m.opacity = (c.type === "LineSegments" ? (light ? 0.35 : 0.22) : 0.9) * k;
     });
   });
   return (
     <group ref={group}>
       <lineSegments geometry={lines}>
-        <lineBasicMaterial color={BRAND.teal} transparent opacity={0} />
+        <lineBasicMaterial color={light ? "#0E9E86" : BRAND.teal} transparent opacity={0} />
       </lineSegments>
       {points.map((p, i) => (
         <mesh key={i} position={p}>
           <sphereGeometry args={[0.035, 10, 10]} />
-          <meshBasicMaterial color={i % 3 ? BRAND.sky : BRAND.teal} transparent opacity={0} />
+          <meshBasicMaterial color={light ? (i % 3 ? "#14B8A6" : "#0D8A75") : (i % 3 ? BRAND.sky : BRAND.teal)} transparent opacity={0} />
         </mesh>
       ))}
     </group>
   );
 }
 
-function Core({ variant }: { variant: SceneVariant }) {
+function Core({ variant, light }: { variant: SceneVariant; light: boolean }) {
   const root = useRef<THREE.Group>(null);
   const shield = useRef<THREE.Mesh>(null);
   const rings = useRef<THREE.Group>(null);
@@ -115,7 +128,11 @@ function Core({ variant }: { variant: SceneVariant }) {
     }
     if (rings.current) rings.current.children.forEach((r, i) => { r.rotation.z = t * (0.12 + i * 0.05) * (i % 2 ? -1 : 1); });
     if (core.current) { core.current.rotation.y = t * 0.3; core.current.rotation.x = t * 0.18; }
-    if (shield.current) (shield.current.material as THREE.MeshPhysicalMaterial).opacity = 0.62 * k;
+    if (shield.current) {
+      (shield.current.material as THREE.MeshPhysicalMaterial).opacity = (light ? 0.55 : 0.62) * k;
+      const edge = shield.current.children[0] as THREE.LineSegments | undefined;
+      if (edge) (edge.material as THREE.LineBasicMaterial).opacity = (light ? 0.9 : 0.45) * k;
+    }
   });
 
   const showShield = variant !== "flow";
@@ -142,7 +159,24 @@ function Core({ variant }: { variant: SceneVariant }) {
       {/* Shield in front of the core */}
       {showShield && (
         <mesh ref={shield} geometry={shieldGeo} position={[0, 0, variant === "security" ? 1.0 : 1.35]} scale={variant === "security" ? 1.05 : 0.8}>
-          <meshPhysicalMaterial color="#0f2742" metalness={0.6} roughness={0.25} transmission={0.4} thickness={0.5} clearcoat={1} transparent opacity={0} emissive={BRAND.blue} emissiveIntensity={0.25} />
+          {/* Dark theme: deep navy metal. Light theme: bright frosted glass tinted teal, so it never reads as a grey slab. */}
+          <meshPhysicalMaterial
+            color={light ? "#CCFBF1" : "#0f2742"}
+            metalness={light ? 0.05 : 0.6}
+            roughness={light ? 0.12 : 0.25}
+            transmission={light ? 0.65 : 0.4}
+            thickness={0.5}
+            clearcoat={1}
+            transparent
+            opacity={0}
+            emissive={light ? "#5EEAD4" : BRAND.blue}
+            emissiveIntensity={light ? 0.35 : 0.25}
+          />
+          {/* Crisp outline so the shield silhouette stays defined on a white background. */}
+          <lineSegments>
+            <edgesGeometry args={[shieldGeo, 25]} />
+            <lineBasicMaterial color={light ? "#0D8A75" : BRAND.sky} transparent opacity={0} />
+          </lineSegments>
         </mesh>
       )}
     </group>
@@ -160,6 +194,7 @@ function ReadySignal({ onReady }: { onReady?: () => void }) {
 }
 
 export default function SecurityScene({ variant = "home", lite = false, onReady, onLost }: { variant?: SceneVariant; lite?: boolean; onReady?: () => void; onLost?: () => void }) {
+  const light = useIsLight();
   return (
     <Canvas
       dpr={[1, lite ? 1.25 : 1.75]}
@@ -169,13 +204,13 @@ export default function SecurityScene({ variant = "home", lite = false, onReady,
       aria-hidden="true"
     >
       <ReadySignal onReady={onReady} />
-      <ambientLight intensity={0.35} />
+      <ambientLight intensity={light ? 0.9 : 0.35} />
       <pointLight position={[4, 3, 5]} intensity={40} color={BRAND.sky} />
       <pointLight position={[-4, -2, 3]} intensity={25} color={BRAND.teal} />
-      <directionalLight position={[0, 5, 5]} intensity={0.8} />
-      <Particles count={lite ? 220 : 650} />
-      <Network nodes={lite ? 22 : 40} />
-      <Core variant={variant} />
+      <directionalLight position={[0, 5, 5]} intensity={light ? 1.4 : 0.8} />
+      <Particles count={lite ? 220 : 650} light={light} />
+      <Network nodes={lite ? 22 : 40} light={light} />
+      <Core variant={variant} light={light} />
     </Canvas>
   );
 }

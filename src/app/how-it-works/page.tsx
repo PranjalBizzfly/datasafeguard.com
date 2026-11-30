@@ -1,3 +1,4 @@
+import { TypeText } from "@/components/motion/TypeText";
 import { toTitleCase } from "@content/title-case";
 import Link from "next/link";
 import { PlugZap, CalendarClock, Activity } from "lucide-react";
@@ -9,9 +10,9 @@ import { Scene3D } from "@/components/three/Scene3D";
 export const metadata = pageMeta({ title: "How It Works: Connect, Schedule, Monitor", description: "Connect databases, repos or cloud with encrypted credentials, schedule cadence and retention, then monitor every job with alerts and a full audit log.", path: "/how-it-works" });
 const icons = [PlugZap, CalendarClock, Activity];
 const detail = [
-  { links: [["/product/databases", "Databases"], ["/product/repositories", "Repositories"], ["/features/encrypted-vaults", "Write-only credentials"]] },
+  { links: [["/product/databases", "Databases"], ["/product/repositories", "Repositories"], ["/features/encrypted-vaults", "Encrypted Vaults"]] },
   { links: [["/product/projects", "Projects"], ["/features/scheduled-hands-free-backups", "Scheduling"], ["/features/retention-control", "Retention"]] },
-  { links: [["/product/dashboard", "Dashboard"], ["/features/alerts-and-reports", "Alerts & reports"], ["/product/audit-log", "Audit Log"]] },
+  { links: [["/product/dashboard", "Dashboard"], ["/features/alerts-and-reports", "Alerts & Reports"], ["/product/audit-log", "Audit Log"]] },
 ];
 
 export default function Page() {
@@ -37,13 +38,13 @@ export default function Page() {
         </ol>
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_320px]">
           <div className="rounded-2xl border border-hair bg-srf p-6">
-            <h2 className="text-lg font-semibold">Before You Start</h2>
+            <h2 className="text-lg font-semibold"><TypeText text="Before You Start" /></h2>
             <ul className="mt-3 space-y-2 text-mut">
               <li>• Create your organization at sign-up. It gets its own isolated database.</li>
               <li>• Have the connection details ready for each database, repository or cloud account.</li>
               <li>• Decide on a cadence and retention window. Our <Link href="/cron" className="text-sky underline underline-offset-2 hover:text-teal">cron reference</Link> and <Link href="/learn/choosing-retention-periods" className="text-sky underline underline-offset-2 hover:text-teal">retention guide</Link> can help.</li>
             </ul>
-            <a href={SIGNUP_URL} className="mt-6 inline-block rounded-xl bg-sky px-5 py-3 font-medium text-bg hover:bg-teal">Create Your Organization →</a>
+            <a href={SIGNUP_URL} className="btn-fx mt-6 inline-block rounded-xl bg-sky px-5 py-3 font-medium text-bg hover:bg-teal">Create Your Organization →</a>
           </div>
           <RelatedLinks hrefs={["/learn/testing-your-restores", "/learn/writing-a-restore-runbook", "/guides", "/integrations"]} />
         </div>

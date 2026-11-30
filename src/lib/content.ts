@@ -90,7 +90,7 @@ export function allRoutes(): { path: string; title: string; group: string }[] {
     ...learn.map((g) => ({ path: `/learn/${g.slug}`, title: g.title, group: "Learn" })),
     ...guides.map((g) => ({ path: `/guides/${g.slug}`, title: g.title, group: "Guides" })),
     ...cronPages.map((g) => ({ path: `/cron/${g.slug}`, title: g.title, group: "Cron" })),
-    ...useCases.map((g) => ({ path: `/use-cases/${g.slug}`, title: g.title, group: "Use cases" })),
+    ...useCases.map((g) => ({ path: `/use-cases/${g.slug}`, title: g.title, group: "Use Cases" })),
     ...industries.map((g) => ({ path: `/industries/${g.slug}`, title: g.title, group: "Industries" })),
     ...faqTopics.map((g) => ({ path: `/faq/${g.slug}`, title: g.title, group: "FAQ" })),
     ...sitePages.map((p) => ({ path: p.path, title: p.title, group: "Company" })),

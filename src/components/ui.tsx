@@ -1,3 +1,4 @@
+import { TypeText } from "./motion/TypeText";
 import Link from "next/link";
 import { ChevronDown, ChevronRight, ArrowRight, CalendarClock, Timer, Boxes, LockKeyhole, UserCog, BellRing, Database, GitBranch, Cloud, HardDrive, type LucideIcon } from "lucide-react";
 import type { FAQ, Section } from "@content/types";
@@ -47,11 +48,11 @@ export function PageHero({ eyebrow, title, intro, crumbs, children, visual }: { 
     <section className="relative overflow-hidden border-b border-hair">
       <div className="glow pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-      <Container className={`relative py-14 sm:py-20 ${visual ? "grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]" : ""}`}>
+      <Container className={`relative pt-8 pb-8 sm:py-20 ${visual ? "grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]" : ""}`}>
         <div className="min-w-0">
           <Breadcrumbs items={crumbs} />
           {eyebrow && <p className="intro-1 mt-6 inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/5 px-3 py-1 text-xs font-medium uppercase tracking-widest text-teal">{toTitleCase(eyebrow)}</p>}
-          <h1 className="intro-2 mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">{toTitleCase(title)}</h1>
+          <h1 className="intro-2 mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl"><TypeText text={toTitleCase(title)} /></h1>
           {intro && <p className="intro-3 mt-5 max-w-2xl text-lg leading-relaxed text-mut">{intro}</p>}
           {children}
         </div>
@@ -65,7 +66,7 @@ export function SectionHeading({ eyebrow, title, sub, center }: { eyebrow?: stri
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       {eyebrow && <p className="text-sm font-medium uppercase tracking-widest text-teal">{toTitleCase(eyebrow)}</p>}
-      <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-4xl">{toTitleCase(title)}</h2>
+      <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-4xl"><TypeText text={toTitleCase(title)} /></h2>
       {sub && <p className="mt-4 text-mut leading-relaxed">{sub}</p>}
     </div>
   );
@@ -100,7 +101,7 @@ export function FaqSection({ faqs, title = "Frequently Asked Questions", classNa
   if (!faqs.length) return null;
   return (
     <section className={`mx-auto w-full max-w-3xl ${className}`}>
-      <h2 className="mb-6 text-center text-2xl font-semibold tracking-tight">{toTitleCase(title)}</h2>
+      <h2 className="mb-6 text-center text-2xl font-semibold tracking-tight"><TypeText text={toTitleCase(title)} /></h2>
       <FaqList faqs={faqs} />
     </section>
   );
@@ -111,7 +112,7 @@ export function Sections({ sections }: { sections: Section[] }) {
     <div className="prose-ds">
       {sections.map((s) => (
         <section key={s.heading}>
-          <h2 id={slugify(s.heading)}>{toTitleCase(s.heading)}</h2>
+          <h2 id={slugify(s.heading)}><TypeText text={toTitleCase(s.heading)} /></h2>
           {s.body.map((p, i) => <p key={i}>{p}</p>)}
           {s.bullets && <ul>{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
         </section>
@@ -128,7 +129,7 @@ export function RelatedLinks({ hrefs, title = "Related" }: { hrefs: string[]; ti
   if (!items.length) return null;
   return (
     <aside className="glass rounded-2xl p-5">
-      <h2 className="text-sm font-semibold uppercase tracking-wider text-faint">{toTitleCase(title)}</h2>
+      <h2 className="text-sm font-semibold uppercase tracking-wider text-faint"><TypeText text={toTitleCase(title)} /></h2>
       <ul className="mt-3 space-y-2">
         {items.map((r) => (
           <li key={r.path}>
@@ -145,7 +146,7 @@ export function RelatedLinks({ hrefs, title = "Related" }: { hrefs: string[]; ti
 
 export function CTA({ title = "Protect your data today", sub = "Set up your first backup in under five minutes. Encrypted, isolated and always protected." }: { title?: string; sub?: string }) {
   return (
-    <section className="py-20">
+    <section className="py-12 sm:py-20">
       <Container>
         <div className="relative overflow-hidden rounded-3xl border border-hair bg-gradient-to-br from-srf2 to-bg px-6 py-16 text-center sm:px-12" data-reveal>
           <div className="glow pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -153,10 +154,10 @@ export function CTA({ title = "Protect your data today", sub = "Set up your firs
             <g fill="none"><ellipse className="orbit" cx="450" cy="260" rx="420" ry="110" stroke="var(--color-indigo)" strokeOpacity=".35" /><ellipse className="orbit-rev" cx="450" cy="260" rx="300" ry="80" stroke="var(--color-teal)" strokeOpacity=".35" /><ellipse cx="450" cy="260" rx="180" ry="48" stroke="var(--color-sky)" strokeOpacity=".3" /></g>
             {[[60, 230], [830, 290], [250, 170], [650, 350], [450, 150]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" fill={i % 2 ? "var(--color-teal)" : "var(--color-sky)"} className="pulse" />)}
           </svg>
-          <h2 className="relative text-2xl font-semibold tracking-tight sm:text-4xl">{toTitleCase(title)}</h2>
+          <h2 className="relative text-2xl font-semibold tracking-tight sm:text-4xl"><TypeText text={toTitleCase(title)} /></h2>
           <p className="relative mx-auto mt-4 max-w-xl text-mut">{sub}</p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-            <a href={SIGNUP_URL} className="rounded-xl bg-sky px-5 py-3 font-medium text-bg shadow-[0_10px_40px_-10px_color-mix(in_srgb,var(--color-sky)_80%,transparent)] transition hover:-translate-y-0.5 hover:bg-teal">Create Your Organization →</a>
+            <a href={SIGNUP_URL} className="btn-fx btn-breathe rounded-xl bg-sky px-5 py-3 font-medium text-bg shadow-[0_10px_40px_-10px_color-mix(in_srgb,var(--color-sky)_80%,transparent)] transition hover:-translate-y-0.5 hover:bg-teal">Create Your Organization →</a>
             <Link href="/contact" className="rounded-xl border border-hair px-5 py-3 font-medium text-txt transition hover:border-sky/50">Contact Sales</Link>
           </div>
           <p className="relative mt-4 text-xs text-faint">No credit card · Free plan included</p>
@@ -186,14 +187,14 @@ export function ArticleLayout({ crumbs, eyebrow, h1, intro, children, related, f
     <>
       <div className="progress" aria-hidden="true" />
       <PageHero crumbs={crumbs} eyebrow={eyebrow} title={h1} intro={intro} visual={visual} />
-      <Container className="grid gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <Container className="grid gap-10 pt-6 pb-8 sm:py-14 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article className="min-w-0">
           {children}
         </article>
         <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           {toc && toc.length > 2 && (
             <nav aria-label="On this page" className="glass hidden rounded-2xl p-5 lg:block">
-              <p className="text-sm font-semibold uppercase tracking-wider text-faint">On this page</p>
+              <p className="text-sm font-semibold uppercase tracking-wider text-faint">On This Page</p>
               <ol className="mt-3 space-y-1.5 border-l border-hair">
                 {toc.map((h) => <li key={h}><a href={`#${slugify(h)}`} className="-ml-px block border-l border-transparent pl-3 text-sm text-mut hover:border-sky hover:text-sky">{h}</a></li>)}
               </ol>
@@ -208,7 +209,7 @@ export function ArticleLayout({ crumbs, eyebrow, h1, intro, children, related, f
           </div>
         </div>
       </Container>
-      {faqs && faqs.length > 0 && <Container className="pb-14"><FaqSection faqs={faqs} /></Container>}
+      {faqs && faqs.length > 0 && <Container className="pb-8 sm:pb-14"><FaqSection faqs={faqs} /></Container>}
     </>
   );
 }

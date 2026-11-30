@@ -114,11 +114,24 @@ export const extra: Record<string, Extra> = {
           "Restore simplicity matters most when recovery is performed under stress",
           "Test the procedure with the people who would actually run it"
         ]
+      },
+      {
+        heading: "Retention planning for differential cycles",
+        body: [
+          "Retention rules need extra care with differentials, because every differential depends on one specific full backup. If a pruning rule deletes a full backup while differentials from its cycle are still kept, those differentials can no longer be restored. A safe policy expires a full backup only after every differential that depends on it has expired too, and many teams simply keep whole cycles together as a unit.",
+          "It also helps to think in cycles rather than days. With a weekly full and daily differentials, keeping four weeks means keeping four complete cycles. Writing retention this way makes storage estimates easier and shows clearly which restore points are available. In a platform such as Data Safeguard, where retention is set per project, it is worth recording the intended cycle structure alongside the policy so reviewers understand why copies are kept."
+        ],
+        bullets: [
+          "Never expire a full backup before its dependent differentials",
+          "Plan and estimate storage per cycle, not per day",
+          "Document the cycle structure next to the retention policy"
+        ]
       }
     ],
     faqs: [
       { q: "Does a differential backup reset after each run?", a: "No. A differential always compares against the last full backup, not against the previous differential. That is why it keeps growing. Only a new full backup resets the baseline. Some tools also track an archive flag or change marker for this purpose, and running an unrelated full backup can unexpectedly change that baseline." },
       { q: "Can I mix differential and incremental backups?", a: "Some tools allow it, for example a weekly full, daily differentials and hourly incrementals on top of the latest differential. This can reduce storage and restore steps, but it adds complexity to scheduling and retention. Only combine methods if you can clearly document which sets each restore requires and have tested that procedure." },
+      { q: "When does a differential stop being worth it?", a: "When most of the data changes between full backups, each differential approaches the size of a full backup, so you pay for nearly full copies without the independence of a real full backup. At that point, running full backups more often, or switching to another method, is usually simpler. Review the trend in backup sizes to spot this." },
       { q: "How do I verify differential backups?", a: "Verify each differential on its own, for example by checking that it completed and that its checksum matches, and periodically perform a trial restore that combines the full backup with the latest differential. Also confirm that the full backup the differentials depend on is still intact, because a damaged full backup makes every differential in that cycle unusable." }
     ]
   },

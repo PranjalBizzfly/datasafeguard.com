@@ -1,0 +1,72 @@
+/* Motion layer: typewriter headings, button and card animations. Imported after globals.css in layout.tsx. */
+
+/* ───────── Typewriter headings (TypeText) ───────── */
+/* Characters reserve their space from the first paint and only their opacity changes, so nothing reflows. */
+.js .type[data-reveal] { opacity: 1; transform: none; transition: none; }
+.js .type .ch { opacity: 0; }
+.js .type.is-in .ch { animation: type-in 1ms linear forwards; animation-delay: calc(var(--d0, 0ms) + var(--i) * var(--step, 30ms)); }
+@keyframes type-in { to { opacity: 1; } }
+.type .caret { display: none; }
+.js .type .caret { display: inline-block; width: 0.08em; height: 0.95em; margin-left: 0.06em; vertical-align: -0.1em; border-radius: 1px; background: var(--color-sky); opacity: 0; }
+.js .type.is-in .caret {
+  animation: caret-on 1ms linear forwards, caret-blink 0.9s steps(1) infinite, caret-off 0.4s ease forwards;
+  animation-delay: var(--d0, 0ms), var(--d0, 0ms), calc(var(--d0, 0ms) + var(--i) * var(--step, 30ms) + 1.8s);
+}
+@keyframes caret-on { to { opacity: 1; } }
+@keyframes caret-blink { 50% { visibility: hidden; } }
+@keyframes caret-off { to { opacity: 0; width: 0; margin: 0; } }
+
+/* ───────── Buttons ───────── */
+/* Primary (solid accent) and gradient buttons: a light sweep on hover and a deeper glow. */
+.btn-fx { position: relative; overflow: hidden; isolation: isolate; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, background-color .25s; }
+.btn-fx::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.btn-fx:hover::after { transform: translateX(120%); }
+.btn-fx:hover { box-shadow: 0 14px 34px -12px color-mix(in srgb, var(--color-sky) 75%, transparent); }
+/* A gentle breathing glow on the main hero and CTA buttons. */
+.btn-breathe { animation: btn-breathe 3.2s ease-in-out infinite; }
+@keyframes btn-breathe { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-sky) 14%, transparent), 0 14px 34px -14px color-mix(in srgb, var(--color-sky) 70%, transparent); } }
+/* Every rounded button or pill presses in slightly when clicked. */
+:is(a, button):is([class*="rounded-xl"], [class*="rounded-full"], [class*="rounded-lg"]):active { transform: scale(.97); }
+/* Trailing arrows nudge forward on hover. */
+:is(a, button) > svg.lucide-arrow-right, :is(a, button) > svg.lucide-arrow-up-right { transition: transform .25s ease; }
+:is(a, button):hover > svg.lucide-arrow-right, :is(a, button):hover > svg.lucide-arrow-up-right { transform: translateX(3px); }
+
+/* ───────── Cards ───────── */
+/* A rotating teal-to-indigo border light on hover. */
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.depth::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 60%, var(--color-sky) 75%, var(--color-indigo) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .3s;
+}
+.depth:hover::before { opacity: 1; animation: card-spin 2.4s linear infinite; }
+@keyframes card-spin { to { --ang: 360deg; } }
+/* The icon tile pops and the title shifts to the accent colour. */
+.depth .lift { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.depth:hover .lift { transform: translateZ(28px) scale(1.12) rotate(-6deg); }
+.depth h3 { transition: color .25s; }
+.depth:hover h3 { color: var(--color-sky); }
+/* Cards in a grid reveal one after another. */
+.grid > [data-reveal]:nth-child(2) { --d: 70ms; }
+.grid > [data-reveal]:nth-child(3) { --d: 140ms; }
+.grid > [data-reveal]:nth-child(4) { --d: 210ms; }
+.grid > [data-reveal]:nth-child(5) { --d: 280ms; }
+.grid > [data-reveal]:nth-child(6) { --d: 350ms; }
+.grid > [data-reveal]:nth-child(n+7) { --d: 420ms; }
+.js .grid > [data-reveal].depth:not(.is-in) { transform: translateY(24px) scale(.97); }
+/* Glass link tiles elsewhere (footer cards, menus) lift a touch. */
+a.glass { transition: transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .25s; }
+a.glass:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -18px color-mix(in srgb, var(--color-sky) 55%, transparent); }
+
+/* Phones only: the article's first heading sits directly under the hero, without the 3rem gap meant for headings between sections. */
+@media (max-width: 639.98px) {
+  article > .prose-ds > section:first-child > h2:first-child { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .type .ch { opacity: 1; animation: none !important; }
+  .js .type .caret { display: none; }
+  .depth:hover::before, .btn-breathe { animation: none; }
+  .btn-fx::after { display: none; }
+}

@@ -1,3 +1,4 @@
+import { TypeText } from "@/components/motion/TypeText";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Quote } from "lucide-react";
@@ -31,15 +32,15 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             <Quote className="h-6 w-6 shrink-0 text-teal" aria-hidden="true" />
             <p>{f.verified}</p>
           </blockquote>
-          <h2 className="sr-only">Key Capabilities</h2>
+          <h2 className="sr-only"><TypeText text="Key Capabilities" /></h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {f.points.map((p) => <Card key={p.title} title={p.title} body={p.body} />)}
           </div>
-          <h2 className="mt-14 text-xl font-semibold">Where You’ll Find It In The App</h2>
+          <h2 className="mt-14 text-xl font-semibold"><TypeText text="Where You’ll Find It In The App" /></h2>
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {mods.map((m) => <Card key={m.slug} href={`/product/${m.slug}`} title={m.name} body={m.summary} meta={m.group} />)}
           </div>
-          <h2 className="mt-14 text-xl font-semibold">Other Features</h2>
+          <h2 className="mt-14 text-xl font-semibold"><TypeText text="Other Features" /></h2>
           <ul className="mt-5 flex flex-wrap gap-2">
             {others.map((o) => <li key={o.slug}><Link href={`/features/${o.slug}`} className="inline-flex items-center gap-2 rounded-full border border-hair px-4 py-2 text-sm text-mut hover:border-sky/40 hover:text-txt"><Icon name={o.icon} className="h-4 w-4 text-sky" />{o.name}</Link></li>)}
           </ul>

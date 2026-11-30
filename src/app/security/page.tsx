@@ -9,7 +9,7 @@ export const metadata = pageMeta({ title: "Security: Encrypted, Isolated & Audit
 
 const layers = [
   { I: KeyRound, t: "Encryption at rest", b: "Backups are encrypted at rest with AES-256-GCM.", h: "/features/encrypted-vaults" },
-  { I: KeyRound, t: "Write-only credentials", b: "Credentials are encrypted on entry, write-only, and never exposed back to any user.", h: "/learn/why-credentials-should-be-write-only" },
+  { I: KeyRound, t: "Write-Only Credentials", b: "Credentials are encrypted on entry, write-only, and never exposed back to any user.", h: "/learn/why-credentials-should-be-write-only" },
   { I: Building2, t: "Tenant isolation", b: "Every organization is walled off in its own dedicated database.", h: "/features/tenant-isolation" },
   { I: UserCog, t: "Role-based access", b: "Granular per-role permissions and invite-based membership.", h: "/features/roles-rbac-and-audit" },
   { I: ScrollText, t: "Complete audit log", b: "A full activity log of everything that happened in your organization.", h: "/product/audit-log" },
@@ -30,7 +30,7 @@ export default function Page() {
         </div>
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_320px]">
           <section className="rounded-2xl border border-hair bg-srf p-6">
-            <h2 className="flex items-center gap-2 text-lg font-semibold"><Info className="h-5 w-5 text-sky" aria-hidden="true" />Certifications and security reviews</h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold"><Info className="h-5 w-5 text-sky" aria-hidden="true" />Certifications And Security Reviews</h2>
             <p className="mt-3 leading-relaxed text-mut">This page lists only published platform controls. For compliance attestations, penetration-test reports, data-residency details or a security questionnaire, <Link href="/contact" className="text-sky underline underline-offset-2 hover:text-teal">contact sales</Link>. Enterprise lists SSO / SAML and an SLA.</p>
           </section>
           <RelatedLinks hrefs={["/learn/encryption-at-rest-explained", "/learn/multi-tenant-isolation-models", "/learn/audit-logs-why-they-matter", "/glossary/aes-256-gcm"]} />

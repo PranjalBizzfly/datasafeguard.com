@@ -1,0 +1,8 @@
+node_modules
+.next
+.next-qa
+.research
+.scratch
+*.tsbuildinfo
+.env
+.env*.local

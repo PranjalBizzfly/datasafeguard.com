@@ -33,17 +33,17 @@ export function MobileNav({ groups, login, signup }: { groups: Group[]; login: s
   }, [open]);
 
   const drawer = (
-    <div className={`fixed inset-0 z-[60] lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+    <div className={`fixed inset-0 z-[60] xl:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
       <button type="button" tabIndex={-1} aria-label="Close Menu" onClick={close} className={`absolute inset-0 h-full w-full bg-black/55 transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`} />
       <div
         ref={panel} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" inert={!open}
-        className={`absolute inset-y-0 right-0 flex w-[85vw] max-w-[360px] flex-col border-l border-hair bg-bg shadow-2xl transition-transform duration-200 ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`absolute right-0 top-0 flex max-h-dvh w-[85vw] max-w-[360px] flex-col rounded-bl-2xl border-b border-l border-hair bg-bg shadow-2xl transition-transform duration-200 ${open ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-hair px-4">
           <span className="font-semibold">Menu</span>
           <button type="button" onClick={close} aria-label="Close Menu" className="rounded-lg p-2 text-txt hover:bg-srf"><X className="h-5 w-5" /></button>
         </div>
-        <nav aria-label="Mobile" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2">
+        <nav aria-label="Mobile" className="min-h-0 shrink overflow-y-auto overscroll-contain px-3 py-2">
           <Link href="/" onClick={close} className="block rounded-lg px-2 py-3 font-medium">Home</Link>
           {groups.map((g) => {
             const isOpen = openGroup === g.label;
@@ -67,7 +67,7 @@ export function MobileNav({ groups, login, signup }: { groups: Group[]; login: s
           })}
         </nav>
         <div className="grid shrink-0 gap-2 border-t border-hair p-4">
-          <a href={signup} className="rounded-xl bg-sky px-4 py-3 text-center font-medium text-bg">Get Started</a>
+          <a href={signup} className="btn-fx rounded-xl bg-sky px-4 py-3 text-center font-medium text-bg">Get Started</a>
           <a href={login} className="rounded-xl border border-hair px-4 py-3 text-center">Sign In</a>
         </div>
       </div>
@@ -75,7 +75,7 @@ export function MobileNav({ groups, login, signup }: { groups: Group[]; login: s
   );
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button ref={toggle} type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Open Menu" className="rounded-lg p-2 text-txt">
         <Menu className="h-6 w-6" />
       </button>

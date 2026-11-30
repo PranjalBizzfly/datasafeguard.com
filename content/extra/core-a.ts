@@ -1671,8 +1671,21 @@ const more: Record<string, Extra> = {
           "Hands-on trial: the Free plan.",
         ],
       },
+      {
+        heading: "Preparing for a security or procurement review",
+        body: [
+          "If your organization runs a formal vendor review, it saves time to collect your questions in one place before you get in touch. Separate what the site already states, such as AES-256-GCM encryption at rest, write-only credentials, a dedicated isolated database per organization, per-role permissions and a complete audit log, from what you still need confirmed. Send the open items together so they can be answered in one pass rather than across many messages.",
+          "Be specific about the evidence you need. A reviewer asking where data is hosted, what documentation is available or how an SLA is defined will get a clearer answer than one asking whether the product is secure. Anything not published on this site, such as hosting location, attestation reports or contract terms, is something to ask sales to confirm rather than assume.",
+        ],
+        bullets: [
+          "List the published controls you have already checked.",
+          "Write each open question so it has a clear yes, no or document answer.",
+          "Name the person in your team who owns the review.",
+        ],
+      },
     ],
     faqs: [
+      { q: "Should I contact sales before trying the Free plan?", a: "There is no need. The Free plan includes 3 databases, 10 GB of storage and 3 members with no credit card, so you can test the workflow first. Contacting sales makes more sense once you know your source counts, storage needs and whether you need Enterprise features such as SSO / SAML." },
       { q: "What information helps sales prepare a quote?", a: "Source counts by type, estimated storage, member count, identity provider for SSO / SAML and your SLA requirements." },
     ],
   },

@@ -1,3 +1,4 @@
+import { TypeText } from "@/components/motion/TypeText";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { plans } from "@content/core";
@@ -51,7 +52,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           <section className="rounded-2xl border border-hair bg-srf p-6"><h2 className="font-semibold">Choose {b.name} If…</h2><p className="mt-3 text-mut leading-relaxed">{b.fit}</p></section>
         </div>
         <section className="mt-12 max-w-3xl">
-          <h2 className="text-xl font-semibold">Signals It’s Time To Upgrade</h2>
+          <h2 className="text-xl font-semibold"><TypeText text="Signals It’s Time To Upgrade" /></h2>
           <ul className="mt-4 space-y-2 text-mut">
             <li>• You need more than {a.databases} databases{Number.isFinite(dbGap) ? ` (${b.name} adds ${dbGap} more)` : ""}.</li>
             <li>• Storage-quota warning emails arrive regularly even after tuning retention ({a.name} includes {a.storage}).</li>

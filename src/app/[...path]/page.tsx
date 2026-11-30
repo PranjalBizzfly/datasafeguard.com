@@ -1,3 +1,4 @@
+import { TypeText } from "@/components/motion/TypeText";
 import { notFound } from "next/navigation";
 import { sitePages, pageByPath, childrenOf } from "@content/company";
 import { ArticleLayout, Sections, Card } from "@/components/ui";
@@ -36,7 +37,7 @@ export default async function Page({ params }: Props) {
     <ArticleLayout crumbs={crumbs} eyebrow={EYEBROW[segs[0]] ?? "Data Safeguard"} h1={p.h1} intro={p.intro} related={p.related} faqs={p.faqs} toc={p.sections.map((s) => s.heading)} visual={<div className="flex justify-center"><TopicGlyph seed={p.slug} /></div>}>
       {kids.length > 0 && (
         <section className="mb-12">
-          <h2 className="mb-4 text-xl font-semibold">In This Section</h2>
+          <h2 className="mb-4 text-xl font-semibold"><TypeText text="In This Section" /></h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {kids.map((k) => <Card key={k.path} href={k.path} title={k.title} body={k.description} />)}
           </div>

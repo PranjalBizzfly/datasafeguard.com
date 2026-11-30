@@ -8,6 +8,7 @@ import { MobileNav } from "./MobileNav";
 import { ThemeToggle } from "./ThemeToggle";
 import { SearchModal } from "./SearchModal";
 import { HomeLink } from "./HomeLink";
+import { MenuCloser } from "./MenuCloser";
 
 /** Exact mark from datasafeguard.ullaa.com: 9px-radius tile, 145deg #16B89A → #6366F1, white Tabler "shield-half" glyph at 55%. */
 export function LogoMark({ size = 28 }: { size?: number }) {
@@ -34,20 +35,21 @@ export { NAV };
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-hair bg-bg/80 backdrop-blur-xl backdrop-saturate-150">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-sky focus:px-3 focus:py-1 focus:text-bg">Skip to content</a>
+    <header data-site-header className="sticky top-0 z-50 border-b border-hair bg-bg/80 backdrop-blur-xl backdrop-saturate-150">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-sky focus:px-3 focus:py-1 focus:text-bg">Skip To Content</a>
       <div className="site-container relative flex items-center gap-4 xl:gap-8" style={{ height: 72 }}>
+        <MenuCloser />
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
           <HomeLink />
           {NAV.map((g) => (
             <div key={g.label} className="group">
-              <button type="button" data-nav-group={g.label} className="relative flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-semibold text-txt hover:text-sky group-focus-within:text-sky data-[active=true]:bg-sky/10 data-[active=true]:text-sky data-[active=true]:after:absolute data-[active=true]:after:inset-x-2.5 data-[active=true]:after:bottom-0.5 data-[active=true]:after:h-0.5 data-[active=true]:after:rounded-full data-[active=true]:after:bg-sky" aria-haspopup="true">
+              <button type="button" data-nav-group={g.label} className="relative flex items-center gap-1 rounded-lg px-2 py-2 2xl:px-2.5 text-sm font-semibold text-txt hover:text-sky group-focus-within:text-sky data-[active=true]:bg-sky/10 data-[active=true]:text-sky data-[active=true]:after:absolute data-[active=true]:after:inset-x-2.5 data-[active=true]:after:bottom-0.5 data-[active=true]:after:h-0.5 data-[active=true]:after:rounded-full data-[active=true]:after:bg-sky" aria-haspopup="true">
                 {g.label}<ChevronDown className="h-3.5 w-3.5 text-mut transition group-hover:rotate-180" aria-hidden="true" />
               </button>
               {/* Full-width mega panel; pt-2 bridges the hover gap. */}
-              <div className="invisible absolute inset-x-4 top-full pt-2 opacity-0 transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                <div className="glass grid max-h-[calc(100vh-6rem)] gap-6 overflow-y-auto rounded-2xl p-6 shadow-[0_30px_80px_-20px_var(--shadow-deep)]" style={{ gridTemplateColumns: `repeat(${g.cols}, minmax(0, 1fr))` }}>
+              <div className="mega-panel invisible absolute inset-x-4 top-full pt-2 opacity-0 transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="grid max-h-[calc(100vh-6rem)] border border-hair bg-srf gap-6 overflow-y-auto rounded-2xl p-6 shadow-[0_30px_80px_-20px_var(--shadow-deep)]" style={{ gridTemplateColumns: `repeat(${g.cols}, minmax(0, 1fr))` }}>
                   {g.sections.map((s) => (
                     <div key={s.title}>
                       {s.href
@@ -67,9 +69,9 @@ export function Header() {
         <div className="ml-auto flex items-center gap-2 xl:gap-3">
           <SearchModal />
           <ThemeToggle />
-          <Link href="/contact" className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-txt hover:text-sky lg:block">Contact</Link>
-          <a href={LOGIN_URL} className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full border border-hair px-5 text-sm font-semibold text-txt transition hover:border-sky/50 lg:flex">Sign In</a>
-          <Link href="/contact/contact-sales" className="group/cta hidden shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-sky text-sm font-semibold text-bg transition hover:bg-teal lg:flex" style={{ height: 44, paddingLeft: 20, paddingRight: 4, boxShadow: "0 0 0 4px color-mix(in srgb, var(--color-sky) 18%, transparent)" }}>
+          <Link href="/contact" className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-txt hover:text-sky 2xl:block">Contact</Link>
+          <a href={LOGIN_URL} className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full border border-hair px-5 text-sm font-semibold text-txt transition hover:border-sky/50 2xl:flex">Sign In</a>
+          <Link href="/contact/contact-sales" className="btn-fx group/cta hidden shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-sky text-sm font-semibold text-bg transition hover:bg-teal xl:flex" style={{ height: 44, paddingLeft: 20, paddingRight: 4, boxShadow: "0 0 0 4px color-mix(in srgb, var(--color-sky) 18%, transparent)" }}>
             Contact Sales
             <span className="grid shrink-0 place-items-center rounded-full bg-black/15 transition group-hover/cta:translate-x-0.5" style={{ width: 36, height: 36 }}><ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
           </Link>
