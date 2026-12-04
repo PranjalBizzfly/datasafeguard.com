@@ -1,0 +1,1879 @@
+{
+  "content": {
+    "header": {
+      "nav": [
+        {
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "label": "Product",
+          "children": [
+            {
+              "label": "Features",
+              "url": "/features"
+            },
+            {
+              "label": "Scheduled, Hands-Free Backups",
+              "url": "/features/scheduled-hands-free-backups"
+            },
+            {
+              "label": "Retention Control",
+              "url": "/features/retention-control"
+            },
+            {
+              "label": "Tenant Isolation",
+              "url": "/features/tenant-isolation"
+            },
+            {
+              "label": "Encrypted Vaults",
+              "url": "/features/encrypted-vaults"
+            },
+            {
+              "label": "Roles, RBAC & Audit",
+              "url": "/features/roles-rbac-and-audit"
+            },
+            {
+              "label": "Alerts & Reports",
+              "url": "/features/alerts-and-reports"
+            },
+            {
+              "label": "Product",
+              "url": "/product"
+            },
+            {
+              "label": "Dashboard",
+              "url": "/product/dashboard"
+            },
+            {
+              "label": "Projects",
+              "url": "/product/projects"
+            },
+            {
+              "label": "Repositories",
+              "url": "/product/repositories"
+            },
+            {
+              "label": "Databases",
+              "url": "/product/databases"
+            },
+            {
+              "label": "Backups",
+              "url": "/product/backups"
+            },
+            {
+              "label": "Backup History",
+              "url": "/product/backup-history"
+            },
+            {
+              "label": "Restore Guide",
+              "url": "/product/restore-guide"
+            },
+            {
+              "label": "Downloads",
+              "url": "/product/downloads"
+            },
+            {
+              "label": "Reports",
+              "url": "/product/reports"
+            },
+            {
+              "label": "Scheduled Reports",
+              "url": "/product/scheduled-reports"
+            },
+            {
+              "label": "Audit Log",
+              "url": "/product/audit-log"
+            },
+            {
+              "label": "Email Notifications",
+              "url": "/product/email-notifications"
+            },
+            {
+              "label": "Members",
+              "url": "/product/members"
+            },
+            {
+              "label": "Access Control",
+              "url": "/product/access-control"
+            },
+            {
+              "label": "Single Sign-On",
+              "url": "/product/single-sign-on"
+            },
+            {
+              "label": "Plan & Usage",
+              "url": "/product/plan-and-usage"
+            },
+            {
+              "label": "Organizations",
+              "url": "/product/organizations"
+            },
+            {
+              "label": "Settings",
+              "url": "/product/settings"
+            },
+            {
+              "label": "How It Works",
+              "url": "/how-it-works"
+            },
+            {
+              "label": "Security",
+              "url": "/security"
+            },
+            {
+              "label": "Pricing",
+              "url": "/pricing"
+            },
+            {
+              "label": "Get Started",
+              "url": "/get-started"
+            }
+          ]
+        },
+        {
+          "label": "Integrations",
+          "children": [
+            {
+              "label": "Integrations",
+              "url": "/integrations"
+            },
+            {
+              "label": "MySQL",
+              "url": "/integrations/mysql"
+            },
+            {
+              "label": "PostgreSQL",
+              "url": "/integrations/postgresql"
+            },
+            {
+              "label": "MongoDB",
+              "url": "/integrations/mongodb"
+            },
+            {
+              "label": "GitHub",
+              "url": "/integrations/github"
+            },
+            {
+              "label": "DigitalOcean",
+              "url": "/integrations/digitalocean"
+            },
+            {
+              "label": "Amazon S3",
+              "url": "/integrations/amazon-s3"
+            },
+            {
+              "label": "Google Drive",
+              "url": "/integrations/google-drive"
+            },
+            {
+              "label": "Guides",
+              "url": "/guides"
+            },
+            {
+              "label": "MySQL Backup Strategy",
+              "url": "/guides/mysql-backup-strategy"
+            },
+            {
+              "label": "PostgreSQL Backup Strategy",
+              "url": "/guides/postgresql-backup-strategy"
+            },
+            {
+              "label": "MongoDB Backup Strategy",
+              "url": "/guides/mongodb-backup-strategy"
+            },
+            {
+              "label": "GitHub Backup Strategy",
+              "url": "/guides/github-backup-strategy"
+            },
+            {
+              "label": "DigitalOcean Backup Strategy",
+              "url": "/guides/digitalocean-backup-strategy"
+            },
+            {
+              "label": "Amazon S3 Backup Strategy",
+              "url": "/guides/amazon-s3-backup-strategy"
+            },
+            {
+              "label": "Google Drive Backup Strategy: Using Drive As A Storage Target",
+              "url": "/guides/google-drive-backup-strategy-using-drive-as-a-storage-target"
+            }
+          ]
+        },
+        {
+          "label": "Solutions",
+          "children": [
+            {
+              "label": "Use Cases",
+              "url": "/use-cases"
+            },
+            {
+              "label": "Backups For Startups",
+              "url": "/use-cases/backups-for-startups"
+            },
+            {
+              "label": "Backups For SaaS Platforms",
+              "url": "/use-cases/backups-for-saas-platforms"
+            },
+            {
+              "label": "Backups For Agencies",
+              "url": "/use-cases/backups-for-agencies"
+            },
+            {
+              "label": "Backups For Managed Service Providers",
+              "url": "/use-cases/backups-for-managed-service-providers"
+            },
+            {
+              "label": "Backups For DevOps Teams",
+              "url": "/use-cases/backups-for-devops-teams"
+            },
+            {
+              "label": "Backups For Database Administrators",
+              "url": "/use-cases/backups-for-database-administrators"
+            },
+            {
+              "label": "Backups For Engineering Leaders",
+              "url": "/use-cases/backups-for-engineering-leaders"
+            },
+            {
+              "label": "Backups For Open Source Maintainers",
+              "url": "/use-cases/backups-for-open-source-maintainers"
+            },
+            {
+              "label": "Backups And Audit Preparation",
+              "url": "/use-cases/backups-and-audit-preparation"
+            },
+            {
+              "label": "Backups For Side Projects",
+              "url": "/use-cases/backups-for-side-projects"
+            },
+            {
+              "label": "Industries",
+              "url": "/industries"
+            },
+            {
+              "label": "Backups In Software And SaaS",
+              "url": "/industries/backups-in-software-and-saas"
+            },
+            {
+              "label": "Backups In Ecommerce",
+              "url": "/industries/backups-in-ecommerce"
+            },
+            {
+              "label": "Backups In Fintech",
+              "url": "/industries/backups-in-fintech"
+            },
+            {
+              "label": "Backups In Healthcare IT",
+              "url": "/industries/backups-in-healthcare-it"
+            },
+            {
+              "label": "Backups In Education Technology",
+              "url": "/industries/backups-in-education-technology"
+            },
+            {
+              "label": "Backups In Media And Publishing",
+              "url": "/industries/backups-in-media-and-publishing"
+            },
+            {
+              "label": "Backups In Logistics",
+              "url": "/industries/backups-in-logistics"
+            },
+            {
+              "label": "Backups For Nonprofits",
+              "url": "/industries/backups-for-nonprofits"
+            },
+            {
+              "label": "Backups In Professional Services",
+              "url": "/industries/backups-in-professional-services"
+            },
+            {
+              "label": "Backups In Public Sector IT",
+              "url": "/industries/backups-in-public-sector-it"
+            }
+          ]
+        },
+        {
+          "label": "Resources",
+          "children": [
+            {
+              "label": "Learn",
+              "url": "/learn"
+            },
+            {
+              "label": "The 3-2-1 Backup Rule",
+              "url": "/learn/the-3-2-1-backup-rule"
+            },
+            {
+              "label": "RPO vs RTO",
+              "url": "/learn/rpo-vs-rto"
+            },
+            {
+              "label": "How Often To Back Up A Database",
+              "url": "/learn/how-often-to-back-up-a-database"
+            },
+            {
+              "label": "Choosing Retention Periods",
+              "url": "/learn/choosing-retention-periods"
+            },
+            {
+              "label": "Testing Your Restores",
+              "url": "/learn/testing-your-restores"
+            },
+            {
+              "label": "Backups vs Replication",
+              "url": "/learn/backups-vs-replication"
+            },
+            {
+              "label": "Backups vs Snapshots",
+              "url": "/learn/backups-vs-snapshots"
+            },
+            {
+              "label": "Logical vs Physical Backups",
+              "url": "/learn/logical-vs-physical-backups"
+            },
+            {
+              "label": "Backing Up MySQL Explained",
+              "url": "/learn/backing-up-mysql-explained"
+            },
+            {
+              "label": "Backing Up PostgreSQL Explained",
+              "url": "/learn/backing-up-postgresql-explained"
+            },
+            {
+              "label": "FAQ",
+              "url": "/faq"
+            },
+            {
+              "label": "Getting Started FAQ",
+              "url": "/faq/getting-started-faq"
+            },
+            {
+              "label": "Pricing And Plans FAQ",
+              "url": "/faq/pricing-and-plans-faq"
+            },
+            {
+              "label": "Security And Encryption FAQ",
+              "url": "/faq/security-and-encryption-faq"
+            },
+            {
+              "label": "Sources And Integrations FAQ",
+              "url": "/faq/sources-and-integrations-faq"
+            },
+            {
+              "label": "Scheduling And Retention FAQ",
+              "url": "/faq/scheduling-and-retention-faq"
+            },
+            {
+              "label": "Restores FAQ",
+              "url": "/faq/restores-faq"
+            },
+            {
+              "label": "Team And Access FAQ",
+              "url": "/faq/team-and-access-faq"
+            },
+            {
+              "label": "Alerts And Reports FAQ",
+              "url": "/faq/alerts-and-reports-faq"
+            },
+            {
+              "label": "Organizations And Tenancy FAQ",
+              "url": "/faq/organizations-and-tenancy-faq"
+            },
+            {
+              "label": "Account And Billing FAQ",
+              "url": "/faq/account-and-billing-faq"
+            },
+            {
+              "label": "Resources",
+              "url": "/resources"
+            },
+            {
+              "label": "Blog",
+              "url": "/blog"
+            },
+            {
+              "label": "Insights",
+              "url": "/insights"
+            },
+            {
+              "label": "Research Reports",
+              "url": "/research-reports"
+            },
+            {
+              "label": "Whitepapers",
+              "url": "/whitepapers"
+            },
+            {
+              "label": "Webinars And Demos",
+              "url": "/webinars-and-demos"
+            },
+            {
+              "label": "Events",
+              "url": "/events"
+            },
+            {
+              "label": "Guides",
+              "url": "/guides"
+            },
+            {
+              "label": "Cron",
+              "url": "/cron"
+            },
+            {
+              "label": "Glossary",
+              "url": "/glossary"
+            },
+            {
+              "label": "Compare",
+              "url": "/compare"
+            },
+            {
+              "label": "Search",
+              "url": "/search"
+            },
+            {
+              "label": "Contact",
+              "url": "/contact"
+            }
+          ]
+        },
+        {
+          "label": "Company",
+          "children": [
+            {
+              "label": "About",
+              "url": "/about"
+            },
+            {
+              "label": "Our Story",
+              "url": "/about/our-story"
+            },
+            {
+              "label": "Mission And Vision",
+              "url": "/about/mission-and-vision"
+            },
+            {
+              "label": "Our Values",
+              "url": "/about/our-values"
+            },
+            {
+              "label": "Leadership",
+              "url": "/about/leadership"
+            },
+            {
+              "label": "Our Team",
+              "url": "/about/our-team"
+            },
+            {
+              "label": "Locations",
+              "url": "/about/locations"
+            },
+            {
+              "label": "Awards And Recognition",
+              "url": "/about/awards-and-recognition"
+            },
+            {
+              "label": "Customers",
+              "url": "/customers"
+            },
+            {
+              "label": "Products",
+              "url": "/products"
+            },
+            {
+              "label": "Services",
+              "url": "/services"
+            },
+            {
+              "label": "Solutions",
+              "url": "/solutions"
+            },
+            {
+              "label": "Case Studies",
+              "url": "/case-studies"
+            },
+            {
+              "label": "Testimonials",
+              "url": "/testimonials"
+            },
+            {
+              "label": "Success Stories",
+              "url": "/success-stories"
+            },
+            {
+              "label": "Careers",
+              "url": "/careers"
+            },
+            {
+              "label": "News",
+              "url": "/news"
+            },
+            {
+              "label": "Media And Press",
+              "url": "/media-and-press"
+            },
+            {
+              "label": "Investor Information",
+              "url": "/investor-information"
+            },
+            {
+              "label": "Sustainability",
+              "url": "/sustainability"
+            },
+            {
+              "label": "ESG Overview",
+              "url": "/esg-overview"
+            },
+            {
+              "label": "CSR And Community",
+              "url": "/csr-and-community"
+            },
+            {
+              "label": "Governance",
+              "url": "/governance"
+            },
+            {
+              "label": "Trust",
+              "url": "/trust"
+            },
+            {
+              "label": "Security Practices",
+              "url": "/trust/security-practices"
+            },
+            {
+              "label": "Privacy Practices",
+              "url": "/trust/privacy-practices"
+            },
+            {
+              "label": "Compliance",
+              "url": "/trust/compliance"
+            },
+            {
+              "label": "Certifications",
+              "url": "/trust/certifications"
+            },
+            {
+              "label": "Responsible Disclosure",
+              "url": "/trust/responsible-disclosure"
+            },
+            {
+              "label": "Partners",
+              "url": "/partners"
+            },
+            {
+              "label": "Become A Partner",
+              "url": "/partners/become-a-partner"
+            },
+            {
+              "label": "Find A Partner",
+              "url": "/partners/find-a-partner"
+            },
+            {
+              "label": "Affiliates",
+              "url": "/affiliates"
+            },
+            {
+              "label": "Join The Affiliate Programme",
+              "url": "/affiliates/join-the-affiliate-programme"
+            },
+            {
+              "label": "Vendors",
+              "url": "/vendors"
+            },
+            {
+              "label": "Become A Vendor",
+              "url": "/vendors/become-a-vendor"
+            },
+            {
+              "label": "Vendor Requirements",
+              "url": "/vendors/vendor-requirements"
+            },
+            {
+              "label": "Vendor Policies",
+              "url": "/vendors/vendor-policies"
+            },
+            {
+              "label": "Support",
+              "url": "/support"
+            },
+            {
+              "label": "Help Centre",
+              "url": "/support/help-centre"
+            },
+            {
+              "label": "Contact Support",
+              "url": "/support/contact-support"
+            },
+            {
+              "label": "Contact Sales",
+              "url": "/contact/contact-sales"
+            },
+            {
+              "label": "Media Enquiries",
+              "url": "/contact/media-enquiries"
+            },
+            {
+              "label": "Partnership Enquiries",
+              "url": "/contact/partnership-enquiries"
+            },
+            {
+              "label": "Feedback",
+              "url": "/feedback"
+            },
+            {
+              "label": "Ecosystem",
+              "url": "/ecosystem"
+            },
+            {
+              "label": "Customer Ecosystem",
+              "url": "/ecosystem/customer-ecosystem"
+            },
+            {
+              "label": "Business Ecosystem",
+              "url": "/ecosystem/business-ecosystem"
+            },
+            {
+              "label": "Technology Ecosystem",
+              "url": "/ecosystem/technology-ecosystem"
+            },
+            {
+              "label": "Corporate Ecosystem",
+              "url": "/ecosystem/corporate-ecosystem"
+            },
+            {
+              "label": "Our Other Products",
+              "url": "/our-other-products"
+            }
+          ]
+        },
+        {
+          "label": "Pricing",
+          "children": [
+            {
+              "label": "Pricing",
+              "url": "/pricing"
+            },
+            {
+              "label": "Free Plan",
+              "url": "/pricing/free-plan"
+            },
+            {
+              "label": "Pro Plan",
+              "url": "/pricing/pro-plan"
+            },
+            {
+              "label": "Business Plan",
+              "url": "/pricing/business-plan"
+            },
+            {
+              "label": "Enterprise Plan",
+              "url": "/pricing/enterprise-plan"
+            },
+            {
+              "label": "Compare",
+              "url": "/compare"
+            },
+            {
+              "label": "Free vs Pro",
+              "url": "/compare/free-vs-pro"
+            },
+            {
+              "label": "Pro vs Business",
+              "url": "/compare/pro-vs-business"
+            },
+            {
+              "label": "Business vs Enterprise",
+              "url": "/compare/business-vs-enterprise"
+            },
+            {
+              "label": "Free vs Business",
+              "url": "/compare/free-vs-business"
+            },
+            {
+              "label": "Pro vs Enterprise",
+              "url": "/compare/pro-vs-enterprise"
+            },
+            {
+              "label": "Free vs Enterprise",
+              "url": "/compare/free-vs-enterprise"
+            },
+            {
+              "label": "Contact",
+              "url": "/contact"
+            },
+            {
+              "label": "Sign In",
+              "url": "https://app.datasafeguard.ullaa.com/login"
+            },
+            {
+              "label": "Contact Sales",
+              "url": "/contact/contact-sales"
+            }
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Contact",
+          "url": "/contact",
+          "plain": true
+        },
+        {
+          "label": "Sign In",
+          "url": "https://app.datasafeguard.ullaa.com/login"
+        }
+      ],
+      "search_placeholder": "Search features, solutions, guides...",
+      "show_socials": false,
+      "show_contact": false
+    },
+    "brand": {
+      "name": "Data Safeguard",
+      "banner": "Back Up Everything. Secure It All.",
+      "description": "Automated, encrypted, multi-tenant backups for your databases, repositories and cloud storage, in one place for every organization you manage.",
+      "copyright": "© {year} Data Safeguard. All Rights Reserved."
+    },
+    "socials": {
+      "facebook": "",
+      "instagram": "",
+      "linkedin": "",
+      "x": "",
+      "youtube": ""
+    },
+    "social_order": [
+      "facebook",
+      "instagram",
+      "linkedin",
+      "x",
+      "youtube"
+    ],
+    "social_placement": "brand",
+    "groups": [
+      {
+        "title": "Learn",
+        "url": "/learn",
+        "links": [
+          {
+            "label": "The Most Common Causes Of Data Loss",
+            "url": "/learn/the-most-common-causes-of-data-loss"
+          },
+          {
+            "label": "Human Error And Recovery Planning",
+            "url": "/learn/human-error-and-recovery-planning"
+          },
+          {
+            "label": "Recovering From Accidental Deletion",
+            "url": "/learn/recovering-from-accidental-deletion"
+          },
+          {
+            "label": "Backups And Schema Migration Safety",
+            "url": "/learn/backups-and-schema-migration-safety"
+          },
+          {
+            "label": "Taking Backups Before Deployments",
+            "url": "/learn/taking-backups-before-deployments"
+          },
+          {
+            "label": "Backing Up Before A Database Upgrade",
+            "url": "/learn/backing-up-before-a-database-upgrade"
+          },
+          {
+            "label": "Grandfather-Father-Son Retention Explained",
+            "url": "/learn/grandfather-father-son-retention-explained"
+          },
+          {
+            "label": "Pruning Old Backups Safely",
+            "url": "/learn/pruning-old-backups-safely"
+          }
+        ]
+      },
+      {
+        "title": "Features",
+        "url": "/features",
+        "links": [
+          {
+            "label": "Retention Control",
+            "url": "/features/retention-control"
+          },
+          {
+            "label": "Tenant Isolation",
+            "url": "/features/tenant-isolation"
+          },
+          {
+            "label": "Encrypted Vaults",
+            "url": "/features/encrypted-vaults"
+          },
+          {
+            "label": "Roles, RBAC & Audit",
+            "url": "/features/roles-rbac-and-audit"
+          }
+        ]
+      },
+      {
+        "title": "Use Cases",
+        "url": "/use-cases",
+        "links": [
+          {
+            "label": "Backups For Startups",
+            "url": "/use-cases/backups-for-startups"
+          },
+          {
+            "label": "Backups For SaaS Platforms",
+            "url": "/use-cases/backups-for-saas-platforms"
+          },
+          {
+            "label": "Backups For Agencies",
+            "url": "/use-cases/backups-for-agencies"
+          },
+          {
+            "label": "Backups For Managed Service Providers",
+            "url": "/use-cases/backups-for-managed-service-providers"
+          },
+          {
+            "label": "Backups For DevOps Teams",
+            "url": "/use-cases/backups-for-devops-teams"
+          },
+          {
+            "label": "Backups For Database Administrators",
+            "url": "/use-cases/backups-for-database-administrators"
+          },
+          {
+            "label": "Backups For Engineering Leaders",
+            "url": "/use-cases/backups-for-engineering-leaders"
+          },
+          {
+            "label": "Backups For Open Source Maintainers",
+            "url": "/use-cases/backups-for-open-source-maintainers"
+          }
+        ]
+      },
+      {
+        "title": "Glossary",
+        "url": "/glossary",
+        "links": [
+          {
+            "label": "Backup",
+            "url": "/glossary/backup"
+          },
+          {
+            "label": "Full Backup",
+            "url": "/glossary/full-backup"
+          },
+          {
+            "label": "Incremental Backup",
+            "url": "/glossary/incremental-backup"
+          },
+          {
+            "label": "Differential Backup",
+            "url": "/glossary/differential-backup"
+          },
+          {
+            "label": "Snapshot",
+            "url": "/glossary/snapshot"
+          },
+          {
+            "label": "Retention Policy",
+            "url": "/glossary/retention-policy"
+          },
+          {
+            "label": "Recovery Point Objective (RPO)",
+            "url": "/glossary/recovery-point-objective-rpo"
+          },
+          {
+            "label": "Recovery Time Objective (RTO)",
+            "url": "/glossary/recovery-time-objective-rto"
+          }
+        ]
+      },
+      {
+        "title": "Product",
+        "url": "/product",
+        "links": [
+          {
+            "label": "Dashboard",
+            "url": "/product/dashboard"
+          },
+          {
+            "label": "Projects",
+            "url": "/product/projects"
+          },
+          {
+            "label": "Repositories",
+            "url": "/product/repositories"
+          },
+          {
+            "label": "Databases",
+            "url": "/product/databases"
+          },
+          {
+            "label": "Backups",
+            "url": "/product/backups"
+          },
+          {
+            "label": "Backup History",
+            "url": "/product/backup-history"
+          },
+          {
+            "label": "Restore Guide",
+            "url": "/product/restore-guide"
+          },
+          {
+            "label": "Downloads",
+            "url": "/product/downloads"
+          }
+        ]
+      },
+      {
+        "title": "Learn",
+        "links": [
+          {
+            "label": "The 3-2-1 Backup Rule",
+            "url": "/learn/the-3-2-1-backup-rule"
+          },
+          {
+            "label": "RPO vs RTO",
+            "url": "/learn/rpo-vs-rto"
+          },
+          {
+            "label": "How Often To Back Up A Database",
+            "url": "/learn/how-often-to-back-up-a-database"
+          },
+          {
+            "label": "Choosing Retention Periods",
+            "url": "/learn/choosing-retention-periods"
+          },
+          {
+            "label": "Testing Your Restores",
+            "url": "/learn/testing-your-restores"
+          },
+          {
+            "label": "Backups vs Replication",
+            "url": "/learn/backups-vs-replication"
+          },
+          {
+            "label": "Backups vs Snapshots",
+            "url": "/learn/backups-vs-snapshots"
+          },
+          {
+            "label": "Logical vs Physical Backups",
+            "url": "/learn/logical-vs-physical-backups"
+          }
+        ]
+      },
+      {
+        "title": "FAQ",
+        "url": "/faq",
+        "links": [
+          {
+            "label": "Getting Started FAQ",
+            "url": "/faq/getting-started-faq"
+          },
+          {
+            "label": "Pricing And Plans FAQ",
+            "url": "/faq/pricing-and-plans-faq"
+          },
+          {
+            "label": "Security And Encryption FAQ",
+            "url": "/faq/security-and-encryption-faq"
+          },
+          {
+            "label": "Sources And Integrations FAQ",
+            "url": "/faq/sources-and-integrations-faq"
+          },
+          {
+            "label": "Scheduling And Retention FAQ",
+            "url": "/faq/scheduling-and-retention-faq"
+          },
+          {
+            "label": "Restores FAQ",
+            "url": "/faq/restores-faq"
+          },
+          {
+            "label": "Team And Access FAQ",
+            "url": "/faq/team-and-access-faq"
+          },
+          {
+            "label": "Alerts And Reports FAQ",
+            "url": "/faq/alerts-and-reports-faq"
+          }
+        ]
+      },
+      {
+        "title": "Integrations",
+        "url": "/integrations",
+        "links": [
+          {
+            "label": "MySQL",
+            "url": "/integrations/mysql"
+          },
+          {
+            "label": "PostgreSQL",
+            "url": "/integrations/postgresql"
+          },
+          {
+            "label": "MongoDB",
+            "url": "/integrations/mongodb"
+          },
+          {
+            "label": "GitHub",
+            "url": "/integrations/github"
+          },
+          {
+            "label": "DigitalOcean",
+            "url": "/integrations/digitalocean"
+          },
+          {
+            "label": "Amazon S3",
+            "url": "/integrations/amazon-s3"
+          },
+          {
+            "label": "Google Drive",
+            "url": "/integrations/google-drive"
+          }
+        ]
+      },
+      {
+        "title": "Cron",
+        "url": "/cron",
+        "links": [
+          {
+            "label": "Cron Every 15 Minutes For Backups",
+            "url": "/cron/cron-every-15-minutes-for-backups"
+          },
+          {
+            "label": "Cron Every 30 Minutes For Backups",
+            "url": "/cron/cron-every-30-minutes-for-backups"
+          },
+          {
+            "label": "Hourly Cron Schedule For Backups",
+            "url": "/cron/hourly-cron-schedule-for-backups"
+          },
+          {
+            "label": "Cron Every 2 Hours For Backups",
+            "url": "/cron/cron-every-2-hours-for-backups"
+          },
+          {
+            "label": "Cron Every 4 Hours For Backups",
+            "url": "/cron/cron-every-4-hours-for-backups"
+          },
+          {
+            "label": "Cron Every 6 Hours For Backups",
+            "url": "/cron/cron-every-6-hours-for-backups"
+          },
+          {
+            "label": "Cron Every 12 Hours For Backups",
+            "url": "/cron/cron-every-12-hours-for-backups"
+          },
+          {
+            "label": "Daily Backup At Midnight Cron",
+            "url": "/cron/daily-backup-at-midnight-cron"
+          }
+        ]
+      },
+      {
+        "title": "Pricing",
+        "url": "/pricing",
+        "links": [
+          {
+            "label": "Free Plan",
+            "url": "/pricing/free-plan"
+          },
+          {
+            "label": "Pro Plan",
+            "url": "/pricing/pro-plan"
+          },
+          {
+            "label": "Business Plan",
+            "url": "/pricing/business-plan"
+          },
+          {
+            "label": "Enterprise Plan",
+            "url": "/pricing/enterprise-plan"
+          },
+          {
+            "label": "Free vs Pro",
+            "url": "/compare/free-vs-pro"
+          },
+          {
+            "label": "Pro vs Business",
+            "url": "/compare/pro-vs-business"
+          },
+          {
+            "label": "Business vs Enterprise",
+            "url": "/compare/business-vs-enterprise"
+          },
+          {
+            "label": "Free vs Business",
+            "url": "/compare/free-vs-business"
+          }
+        ]
+      },
+      {
+        "title": "Guides",
+        "url": "/guides",
+        "links": [
+          {
+            "label": "MySQL Backup Strategy",
+            "url": "/guides/mysql-backup-strategy"
+          },
+          {
+            "label": "MySQL Backup Scheduling And Retention",
+            "url": "/guides/mysql-backup-scheduling-and-retention"
+          },
+          {
+            "label": "MySQL Restore Checklist",
+            "url": "/guides/mysql-restore-checklist"
+          },
+          {
+            "label": "MySQL Backup Credential Security",
+            "url": "/guides/mysql-backup-credential-security"
+          },
+          {
+            "label": "Monitoring MySQL Backups",
+            "url": "/guides/monitoring-mysql-backups"
+          },
+          {
+            "label": "PostgreSQL Backup Strategy",
+            "url": "/guides/postgresql-backup-strategy"
+          },
+          {
+            "label": "PostgreSQL Backup Scheduling And Retention",
+            "url": "/guides/postgresql-backup-scheduling-and-retention"
+          },
+          {
+            "label": "PostgreSQL Restore Checklist",
+            "url": "/guides/postgresql-restore-checklist"
+          }
+        ]
+      },
+      {
+        "title": "Solutions",
+        "url": "/solutions",
+        "links": [
+          {
+            "label": "Products",
+            "url": "/products"
+          },
+          {
+            "label": "Services",
+            "url": "/services"
+          }
+        ]
+      },
+      {
+        "title": "Resources",
+        "url": "/resources",
+        "links": [
+          {
+            "label": "Blog",
+            "url": "/blog"
+          },
+          {
+            "label": "Insights",
+            "url": "/insights"
+          },
+          {
+            "label": "Research Reports",
+            "url": "/research-reports"
+          },
+          {
+            "label": "Whitepapers",
+            "url": "/whitepapers"
+          },
+          {
+            "label": "Webinars And Demos",
+            "url": "/webinars-and-demos"
+          },
+          {
+            "label": "Events",
+            "url": "/events"
+          },
+          {
+            "label": "How It Works",
+            "url": "/how-it-works"
+          }
+        ]
+      },
+      {
+        "title": "Industries",
+        "url": "/industries",
+        "links": [
+          {
+            "label": "Backups In Software And SaaS",
+            "url": "/industries/backups-in-software-and-saas"
+          },
+          {
+            "label": "Backups In Ecommerce",
+            "url": "/industries/backups-in-ecommerce"
+          },
+          {
+            "label": "Backups In Fintech",
+            "url": "/industries/backups-in-fintech"
+          },
+          {
+            "label": "Backups In Healthcare IT",
+            "url": "/industries/backups-in-healthcare-it"
+          },
+          {
+            "label": "Backups In Education Technology",
+            "url": "/industries/backups-in-education-technology"
+          },
+          {
+            "label": "Backups In Media And Publishing",
+            "url": "/industries/backups-in-media-and-publishing"
+          },
+          {
+            "label": "Backups In Logistics",
+            "url": "/industries/backups-in-logistics"
+          },
+          {
+            "label": "Backups For Nonprofits",
+            "url": "/industries/backups-for-nonprofits"
+          }
+        ]
+      },
+      {
+        "title": "Products And Solutions",
+        "links": [
+          {
+            "label": "Our Other Products",
+            "url": "/our-other-products"
+          }
+        ]
+      },
+      {
+        "title": "Affiliates",
+        "url": "/affiliates",
+        "links": [
+          {
+            "label": "Join The Affiliate Programme",
+            "url": "/affiliates/join-the-affiliate-programme"
+          },
+          {
+            "label": "Affiliate Terms",
+            "url": "/affiliates/affiliate-terms"
+          }
+        ]
+      },
+      {
+        "title": "Deals",
+        "url": "/deals",
+        "links": [
+          {
+            "label": "Black Friday",
+            "url": "/deals/black-friday"
+          },
+          {
+            "label": "Cyber Monday",
+            "url": "/deals/cyber-monday"
+          },
+          {
+            "label": "11.11 Singles Day",
+            "url": "/deals/11-11-singles-day"
+          },
+          {
+            "label": "Christmas",
+            "url": "/deals/christmas"
+          },
+          {
+            "label": "New Year",
+            "url": "/deals/new-year"
+          },
+          {
+            "label": "Boxing Day",
+            "url": "/deals/boxing-day"
+          },
+          {
+            "label": "Year-End Clearance",
+            "url": "/deals/year-end-clearance"
+          },
+          {
+            "label": "Easter",
+            "url": "/deals/easter"
+          },
+          {
+            "label": "Valentine's Day",
+            "url": "/deals/valentines-day"
+          },
+          {
+            "label": "Summer Sale",
+            "url": "/deals/summer-sale"
+          },
+          {
+            "label": "Back To Business",
+            "url": "/deals/back-to-business"
+          },
+          {
+            "label": "Spring Sale",
+            "url": "/deals/spring-sale"
+          },
+          {
+            "label": "Anniversary",
+            "url": "/deals/anniversary"
+          },
+          {
+            "label": "Founders' Day",
+            "url": "/deals/founders-day"
+          },
+          {
+            "label": "Flash Sale",
+            "url": "/deals/flash-sale"
+          },
+          {
+            "label": "Lifetime Deal",
+            "url": "/deals/lifetime-deal"
+          },
+          {
+            "label": "Startup And Small Business",
+            "url": "/deals/startup-and-small-business"
+          },
+          {
+            "label": "World Productivity Day",
+            "url": "/deals/world-productivity-day"
+          },
+          {
+            "label": "Halloween",
+            "url": "/deals/halloween"
+          },
+          {
+            "label": "Secret Deal",
+            "url": "/deals/secret-deal"
+          }
+        ]
+      },
+      {
+        "title": "Trust",
+        "url": "/trust",
+        "links": [
+          {
+            "label": "Security Practices",
+            "url": "/trust/security-practices"
+          },
+          {
+            "label": "Privacy Practices",
+            "url": "/trust/privacy-practices"
+          },
+          {
+            "label": "Compliance",
+            "url": "/trust/compliance"
+          },
+          {
+            "label": "Certifications",
+            "url": "/trust/certifications"
+          },
+          {
+            "label": "Responsible Disclosure",
+            "url": "/trust/responsible-disclosure"
+          }
+        ]
+      },
+      {
+        "title": "Legal",
+        "url": "/legal",
+        "links": [
+          {
+            "label": "Terms Of Service",
+            "url": "/legal/terms-of-service"
+          },
+          {
+            "label": "Privacy Policy",
+            "url": "/legal/privacy-policy"
+          },
+          {
+            "label": "Cookies",
+            "url": "/legal/cookies"
+          },
+          {
+            "label": "Accessibility",
+            "url": "/legal/accessibility"
+          },
+          {
+            "label": "Legal Notices",
+            "url": "/legal/legal-notices"
+          },
+          {
+            "label": "Disclaimer",
+            "url": "/legal/disclaimer"
+          },
+          {
+            "label": "Third-Party Licences",
+            "url": "/legal/third-party-licences"
+          },
+          {
+            "label": "Data Processing Agreement",
+            "url": "/legal/data-processing-agreement"
+          }
+        ]
+      },
+      {
+        "title": "Business Ecosystem",
+        "url": "/ecosystem/business-ecosystem",
+        "links": [
+          {
+            "label": "Partners",
+            "url": "/ecosystem/business-ecosystem/partners"
+          },
+          {
+            "label": "Vendors",
+            "url": "/ecosystem/business-ecosystem/vendors"
+          },
+          {
+            "label": "Affiliates",
+            "url": "/ecosystem/business-ecosystem/affiliates"
+          },
+          {
+            "label": "Resellers",
+            "url": "/ecosystem/business-ecosystem/resellers"
+          },
+          {
+            "label": "Marketplace",
+            "url": "/ecosystem/business-ecosystem/marketplace"
+          },
+          {
+            "label": "Procurement",
+            "url": "/ecosystem/business-ecosystem/procurement"
+          }
+        ]
+      },
+      {
+        "title": "About",
+        "url": "/about",
+        "links": [
+          {
+            "label": "Our Story",
+            "url": "/about/our-story"
+          },
+          {
+            "label": "Mission And Vision",
+            "url": "/about/mission-and-vision"
+          },
+          {
+            "label": "Our Values",
+            "url": "/about/our-values"
+          },
+          {
+            "label": "Leadership",
+            "url": "/about/leadership"
+          },
+          {
+            "label": "Our Team",
+            "url": "/about/our-team"
+          },
+          {
+            "label": "Locations",
+            "url": "/about/locations"
+          },
+          {
+            "label": "Awards And Recognition",
+            "url": "/about/awards-and-recognition"
+          }
+        ]
+      },
+      {
+        "title": "Partners",
+        "url": "/partners",
+        "links": [
+          {
+            "label": "Become A Partner",
+            "url": "/partners/become-a-partner"
+          },
+          {
+            "label": "Find A Partner",
+            "url": "/partners/find-a-partner"
+          }
+        ]
+      },
+      {
+        "title": "Customer Ecosystem",
+        "url": "/ecosystem/customer-ecosystem",
+        "links": [
+          {
+            "label": "Account",
+            "url": "/ecosystem/customer-ecosystem/account"
+          },
+          {
+            "label": "Portal",
+            "url": "/ecosystem/customer-ecosystem/portal"
+          },
+          {
+            "label": "Support",
+            "url": "/ecosystem/customer-ecosystem/support"
+          },
+          {
+            "label": "Community",
+            "url": "/ecosystem/customer-ecosystem/community"
+          },
+          {
+            "label": "Academy",
+            "url": "/ecosystem/customer-ecosystem/academy"
+          },
+          {
+            "label": "Billing",
+            "url": "/ecosystem/customer-ecosystem/billing"
+          },
+          {
+            "label": "Onboarding",
+            "url": "/ecosystem/customer-ecosystem/onboarding"
+          },
+          {
+            "label": "Feedback",
+            "url": "/ecosystem/customer-ecosystem/feedback"
+          }
+        ]
+      },
+      {
+        "title": "Corporate Ecosystem",
+        "url": "/ecosystem/corporate-ecosystem",
+        "links": [
+          {
+            "label": "Careers",
+            "url": "/ecosystem/corporate-ecosystem/careers"
+          },
+          {
+            "label": "Trust",
+            "url": "/ecosystem/corporate-ecosystem/trust"
+          },
+          {
+            "label": "Media",
+            "url": "/ecosystem/corporate-ecosystem/media"
+          },
+          {
+            "label": "Investors",
+            "url": "/ecosystem/corporate-ecosystem/investors"
+          },
+          {
+            "label": "Sustainability",
+            "url": "/ecosystem/corporate-ecosystem/sustainability"
+          }
+        ]
+      },
+      {
+        "title": "Corporate",
+        "links": [
+          {
+            "label": "Careers",
+            "url": "/careers"
+          },
+          {
+            "label": "News",
+            "url": "/news"
+          },
+          {
+            "label": "Media And Press",
+            "url": "/media-and-press"
+          },
+          {
+            "label": "Investor Information",
+            "url": "/investor-information"
+          },
+          {
+            "label": "Sustainability",
+            "url": "/sustainability"
+          },
+          {
+            "label": "ESG Overview",
+            "url": "/esg-overview"
+          },
+          {
+            "label": "CSR And Community",
+            "url": "/csr-and-community"
+          },
+          {
+            "label": "Governance",
+            "url": "/governance"
+          }
+        ]
+      },
+      {
+        "title": "Customers",
+        "url": "/customers",
+        "links": [
+          {
+            "label": "Case Studies",
+            "url": "/case-studies"
+          },
+          {
+            "label": "Testimonials",
+            "url": "/testimonials"
+          },
+          {
+            "label": "Success Stories",
+            "url": "/success-stories"
+          }
+        ]
+      },
+      {
+        "title": "Vendors",
+        "url": "/vendors",
+        "links": [
+          {
+            "label": "Become A Vendor",
+            "url": "/vendors/become-a-vendor"
+          },
+          {
+            "label": "Vendor Requirements",
+            "url": "/vendors/vendor-requirements"
+          },
+          {
+            "label": "Vendor Policies",
+            "url": "/vendors/vendor-policies"
+          }
+        ]
+      },
+      {
+        "title": "Technology Ecosystem",
+        "url": "/ecosystem/technology-ecosystem",
+        "links": [
+          {
+            "label": "Developers",
+            "url": "/ecosystem/technology-ecosystem/developers"
+          },
+          {
+            "label": "Docs",
+            "url": "/ecosystem/technology-ecosystem/docs"
+          },
+          {
+            "label": "API",
+            "url": "/ecosystem/technology-ecosystem/api"
+          },
+          {
+            "label": "Status",
+            "url": "/ecosystem/technology-ecosystem/status"
+          },
+          {
+            "label": "Integrations",
+            "url": "/ecosystem/technology-ecosystem/integrations"
+          },
+          {
+            "label": "Sandbox",
+            "url": "/ecosystem/technology-ecosystem/sandbox"
+          },
+          {
+            "label": "Labs",
+            "url": "/ecosystem/technology-ecosystem/labs"
+          },
+          {
+            "label": "Changelog",
+            "url": "/ecosystem/technology-ecosystem/changelog"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "url": "/contact",
+        "links": [
+          {
+            "label": "Media Enquiries",
+            "url": "/contact/media-enquiries"
+          },
+          {
+            "label": "Partnership Enquiries",
+            "url": "/contact/partnership-enquiries"
+          },
+          {
+            "label": "Location Contact Information",
+            "url": "/contact/location-contact-information"
+          }
+        ]
+      },
+      {
+        "title": "Feedback And Reporting",
+        "links": [
+          {
+            "label": "Feedback",
+            "url": "/feedback"
+          },
+          {
+            "label": "Complaints",
+            "url": "/feedback/complaints"
+          },
+          {
+            "label": "Speak Up",
+            "url": "/speak-up"
+          },
+          {
+            "label": "Anonymous Reporting",
+            "url": "/speak-up/anonymous-reporting"
+          },
+          {
+            "label": "Ethics Concerns",
+            "url": "/speak-up/ethics-concerns"
+          },
+          {
+            "label": "Workplace Concerns",
+            "url": "/speak-up/workplace-concerns"
+          },
+          {
+            "label": "Whistleblower Procedures",
+            "url": "/speak-up/whistleblower-procedures"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "Scheduled, Hands-Free Backups",
+        "subtitle": "Cron, Retention, Verified",
+        "badge": "Backups",
+        "url": "/features/scheduled-hands-free-backups"
+      },
+      {
+        "title": "Alerts & Reports",
+        "subtitle": "Failures, Quotas, Weekly Digest",
+        "badge": "Reports",
+        "url": "/features/alerts-and-reports"
+      },
+      {
+        "title": "Security",
+        "subtitle": "AES-256-GCM, Isolated Tenants",
+        "badge": "Secure",
+        "url": "/security"
+      },
+      {
+        "title": "Help Centre",
+        "subtitle": "Guides And Answers",
+        "badge": "Support",
+        "url": "/support/help-centre"
+      }
+    ],
+    "badges": [],
+    "payment_groups": [
+      {
+        "title": "We Accept",
+        "items": [
+          {
+            "label": "Mastercard"
+          },
+          {
+            "label": "Maestro"
+          },
+          {
+            "label": "Diners Club"
+          },
+          {
+            "label": "PayPal"
+          },
+          {
+            "label": "American Express"
+          },
+          {
+            "label": "Visa"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "button": {
+        "label": "Sign In",
+        "url": "https://app.datasafeguard.ullaa.com/login"
+      }
+    }
+  },
+  "layout": {
+    "header": {
+      "colors": {
+        "background": "#0A0E16",
+        "text": "#E8EDF5",
+        "link": "#E8EDF5"
+      },
+      "style": {
+        "h": 72,
+        "font": "Inter, sans-serif",
+        "size": 14,
+        "weight": 600,
+        "align": "left",
+        "border": "#1C2028",
+        "btn": {
+          "bg": "#2DD4BF",
+          "color": "#0A0E16",
+          "r": 999,
+          "px": 20,
+          "size": 14,
+          "weight": 600
+        },
+        "btn2": {
+          "color": "#E8EDF5",
+          "bc": "#1C2028",
+          "r": 999,
+          "px": 20,
+          "size": 14,
+          "weight": 600
+        }
+      }
+    },
+    "footer": {
+      "colors": {
+        "background": "#0A0E16",
+        "text": "#9AA6B8",
+        "heading": "#E8EDF5",
+        "link": "#9AA6B8"
+      },
+      "place": {
+        "cards": "brand",
+        "badges": "col:Why Data Safeguard",
+        "socials": "brand",
+        "cta": "col:Why Data Safeguard",
+        "legal": "bottom",
+        "copyright": "center"
+      },
+      "brand_order": [
+        "name",
+        "desc",
+        "socials",
+        "cards"
+      ],
+      "soon": "plain"
+    }
+  },
+  "pages": [
+    {
+      "slug": "terms",
+      "title": "Terms Of Service",
+      "mode": "link",
+      "url": "/legal/terms-of-service"
+    },
+    {
+      "slug": "privacy",
+      "title": "Privacy Policy",
+      "mode": "link",
+      "url": "/legal/privacy-policy"
+    },
+    {
+      "slug": "cookie",
+      "title": "Cookies",
+      "mode": "link",
+      "url": "/legal/cookies"
+    },
+    {
+      "slug": "accessibility",
+      "title": "Accessibility",
+      "mode": "link",
+      "url": "/legal/accessibility"
+    },
+    {
+      "slug": "legal-notices",
+      "title": "Legal Notices",
+      "mode": "link",
+      "url": "/legal/legal-notices"
+    },
+    {
+      "slug": "disclaimer",
+      "title": "Disclaimer",
+      "mode": "link",
+      "url": "/legal/disclaimer"
+    },
+    {
+      "slug": "third-party-licences",
+      "title": "Third-Party Licences",
+      "mode": "link",
+      "url": "/legal/third-party-licences"
+    },
+    {
+      "slug": "dpa",
+      "title": "Data Processing Agreement",
+      "mode": "link",
+      "url": "/legal/data-processing-agreement"
+    }
+  ]
+}

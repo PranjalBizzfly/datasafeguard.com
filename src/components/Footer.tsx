@@ -4,6 +4,8 @@ import { LOGIN_URL } from "@content/core";
 import { features, integrations, modules, plans, comparisons, useCases, industries, learn, guides, glossary, cronPages, faqTopics, compareSlug, planSlug, pageName } from "@/lib/content";
 import { hub, pick } from "@/lib/nav";
 import { LogoMark } from "./chrome";
+import { MdBadges, MdBottomLinks, MdCards, MdContact, MdCta, MdGroups, MdPayments, MdSocials, MdText } from "./md";
+import { LEGAL_SLUGS } from "@/lib/md";
 
 /* ───────── Config the business should fill in ───────── */
 /** Replace with the real profile URLs. Platform home pages are placeholders until then. */
@@ -15,6 +17,8 @@ const SOCIAL = [
   { name: "YouTube", href: "https://www.youtube.com/", d: "M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z" },
 ];
 /** Official brand colours, used only for the hover fill. */
+/** Network ids as Master Dashboard names them. */
+const NET: Record<string, string> = { Facebook: "facebook", Instagram: "instagram", LinkedIn: "linkedin", X: "x", YouTube: "youtube" };
 const BRAND: Record<string, string> = {
   Facebook: "#1877F2",
   Instagram: "radial-gradient(circle at 30% 107%, #FDF497 0%, #FD5949 45%, #D6249F 60%, #285AEB 90%)",
@@ -73,7 +77,7 @@ const sites = (group: string, names: string[]): L[] => names.map((n) => ({ href:
 /** Second band: five stacked columns. Reporting subdomains (sheet section 6) are intentionally excluded. */
 const BAND: Col[][] = [
   [
-    { title: "Products And Solutions", items: pick("/products", "/services", "/solutions").map(lbl).concat({ href: "/industries", label: "Industries" }) },
+    { title: "Products And Solutions", items: pick("/products", "/services", "/solutions").map(lbl).concat({ href: "/industries", label: "Industries" }, { href: "/our-other-products", label: "Our Other Products" }) },
     { title: "Affiliates", href: "/affiliates", items: hub("/affiliates").map(lbl) },
     { title: "Deals", href: "/deals", items: hub("/deals").slice(1).map(lbl) },
   ],
@@ -187,22 +191,11 @@ export function Footer() {
           {/* Left */}
           <div className="xl:border-r xl:border-hair xl:pr-10">
             <Link href="/" className="inline-flex items-center gap-2.5 text-lg font-semibold text-txt"><LogoMark size={32} />Data Safeguard</Link>
-            <p className="mt-5 leading-relaxed text-mut">Automated, encrypted, multi-tenant backups for your databases, repositories and cloud storage, in one place for every organization you manage.</p>
+            <p className="mt-5 leading-relaxed text-mut"><MdText field="description" fallback="Automated, encrypted, multi-tenant backups for your databases, repositories and cloud storage, in one place for every organization you manage." /></p>
             <p className="mt-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-txt">Follow Us</p>
-            <ul className="mt-3 flex gap-3">
-              {SOCIAL.map((s) => (
-                <li key={s.name}>
-                  {/* Neutral glass tile at rest; fills with the platform's brand colour, lifts and glows on hover/focus. */}
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Data Safeguard on ${s.name}`} title={s.name}
-                    style={{ "--b": BRAND[s.name] } as React.CSSProperties}
-                    className="group relative grid h-11 w-11 place-items-center overflow-hidden rounded-xl border border-hair bg-srf2/60 text-mut shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-txt)_6%,transparent)] transition duration-300 hover:-translate-y-1 hover:border-transparent hover:text-white hover:shadow-[0_12px_24px_-10px_var(--b)] focus-visible:-translate-y-1 focus-visible:text-white">
-                    <span className="absolute inset-0 scale-50 rounded-xl opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100" style={{ background: "var(--b)" }} aria-hidden="true" />
-                    <svg viewBox="0 0 24 24" className="relative h-4.5 w-4.5 transition duration-300 group-hover:scale-110" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 space-y-2.5">
+            <MdSocials builtIn={SOCIAL.map((x) => ({ network: NET[x.name], name: x.name, href: x.href, d: x.d, brand: BRAND[x.name] }))} />
+            <MdContact />
+            <MdCards card={card}><div className="mt-6 space-y-2.5">
               {D_FEATURE_CARDS.map(({ href, icon: Icon, title, sub, badge }) => (
                 <Link key={href} href={href} className={`${card} flex items-center gap-3 p-3.5 transition hover:border-sky/40`}>
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sky/10 text-sky"><Icon className="h-4.5 w-4.5" aria-hidden="true" /></span>
@@ -210,32 +203,30 @@ export function Footer() {
                   <span className="rounded-full bg-sky/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky">{badge}</span>
                 </Link>
               ))}
-            </div>
+            </div></MdCards>
             {D_SUPPORT && <Link href="/support/contact-support" className="mt-6 flex items-center gap-3 border-y border-hair py-4 text-txt hover:text-sky"><Mail className="h-4 w-4 text-sky" aria-hidden="true" />{pageName("/support/contact-support")}</Link>}
             <div className="mt-8"><Block c={D_INSIGHTS} /></div>
           </div>
 
           {/* Middle directory */}
-          <nav aria-label="Site directory" className="grid items-start gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <MdGroups><nav aria-label="Site directory" className="grid items-start gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {STACKS.map((s, i) => (
               <div key={i} className="space-y-12">{s.blocks.map((c) => <Block key={c.title} c={c} />)}</div>
             ))}
-          </nav>
+          </nav></MdGroups>
 
           {/* Right */}
           <div className="xl:border-l xl:border-hair xl:pl-10">
             <Heading title="Why Data Safeguard" />
-            <ul className="space-y-2.5">
+            <MdBadges card={card}><ul className="space-y-2.5">
               {D_WHY.map((w) => (
                 <li key={w.href}><Link href={w.href} className={`${card} flex items-start gap-3 p-3.5 text-sm font-semibold leading-snug text-txt transition hover:border-sky/40`}><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky" aria-hidden="true" />{w.t}</Link></li>
               ))}
-            </ul>
+            </ul></MdBadges>
             {D_SALES && <Link href="/contact/contact-sales" className="mt-4 flex items-center justify-center gap-2 rounded-full border border-hair py-3 text-sm font-semibold text-txt transition hover:border-sky/60">
               <span className="h-2 w-2 rounded-full bg-sky" aria-hidden="true" />{pageName("/contact/contact-sales")}<ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>}
-            <a href={LOGIN_URL} className="btn-fx mt-3 flex items-center justify-between rounded-full bg-gradient-to-r from-teal to-brand px-6 py-4 font-bold uppercase tracking-wider text-white shadow-[0_14px_40px_-14px_color-mix(in_srgb,var(--color-teal)_80%,transparent)] transition hover:-translate-y-px">
-              Sign In<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <MdCta label="Sign In" url={LOGIN_URL} />
             <div className="mt-10"><Block c={D_SOLUTIONS} /></div>
             {/* The last directory blocks live here so this column fills the height of the middle directory instead of leaving a gap. */}
             {GRID_RIGHT.map((c) => <div key={c.title} className="mt-12"><Block c={c} /></div>)}
@@ -259,21 +250,12 @@ export function Footer() {
       <div className="border-t border-hair bg-srf/40">
         <div className="mx-auto flex max-w-[1840px] flex-col gap-5 px-4 py-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-16">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-mut">
-            {[...D_BOTTOM, ["Sitemap", "/sitemap.xml"]].map(([t, h], i) => (
-              <span key={h} className="flex items-center gap-3">{i > 0 && <span className="h-1 w-1 rounded-full bg-faint" aria-hidden="true" />}<Link href={h} className="hover:text-sky">{t}</Link></span>
-            ))}
+            <MdBottomLinks links={[...D_BOTTOM, ["Sitemap", "/sitemap.xml"]] as [string, string][]} slugs={LEGAL_SLUGS} />
             <span className="h-1 w-1 rounded-full bg-faint" aria-hidden="true" /><a href={LOGIN_URL} className="hover:text-sky">Sign In</a>
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-txt">We Accept</span>
-            <ul className="flex flex-wrap gap-2">
-              {PAY.map((p) => (
-                <li key={p.name} title={p.name}><svg viewBox="0 0 48 30" className="h-8 w-[52px] rounded-md bg-white ring-1 ring-black/5" role="img" aria-label={p.name}>{p.svg}</svg></li>
-              ))}
-            </ul>
-          </div>
+          <MdPayments title="We Accept" builtIn={PAY} />
         </div>
-        <p className="border-t border-hair px-4 py-4 text-center text-sm text-mut">© {new Date().getFullYear()} Data Safeguard. All Rights Reserved.<span className="ml-4 font-semibold text-txt">Made With <a href="https://mengo.si" target="_blank" rel="noopener" className="text-sky underline underline-offset-2 hover:text-teal">mengo.si</a></span></p>
+        <p className="border-t border-hair px-4 py-4 text-center text-sm text-mut"><MdText field="copyright" fallback="© {year} Data Safeguard. All Rights Reserved." /><span className="ml-4 font-semibold text-txt">Made With <a href="https://mengo.si" target="_blank" rel="noopener" className="text-sky underline underline-offset-2 hover:text-teal">mengo.si</a></span></p>
       </div>
     </footer>
   );

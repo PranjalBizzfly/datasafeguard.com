@@ -1,0 +1,13 @@
+# add-help-and-products 1.0.3 (website only)
+- HP-01 ✓ script tag in root layout
+- HP-02..06 na (website only: no database, no accounts, no super admin)
+- HP-07 ✓ .md-design.json from globals.css
+- HP-08 ✓ __mdMode + setMode in ThemeToggle
+- HP-09 ✓ nav item (header + footer), /our-other-products
+- HP-10 ✓ .md-site.json via scripts/md-site.cjs
+- HP-11 ✓ footer islands (src/components/md.tsx)
+- HP-12 ✓ header topbar, nav, buttons, search placeholder
+- HP-13 ✓ MdLegalPage on legal routes
+- HP-14 ✓ nothing old found
+- HP-15 ✓ build, typecheck, lint, tests
+- HP-16..19 ◻ left for a person

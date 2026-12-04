@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/ui";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 import { SALESFORGE_UTM_SCRIPT } from "@/lib/salesforge/tracking";
+import { MD_KEY, MD_URL } from "@/lib/md";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
 /** Real extra-bold italic for the intro tagline (one small file), so the browser never fakes bold/italic. */
@@ -36,6 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: SALESFORGE_UTM_SCRIPT }} />
         {/* Theme before first paint: saved choice, else OS preference, else dark. */}
         <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('ds-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}" }} />
+        {/* Master Dashboard (Help, Our Other Products, Site content): starting mode, then the one connector tag on every page. */}
+        <script dangerouslySetInnerHTML={{ __html: "window.__mdMode=document.documentElement.dataset.theme==='light'?'light':'dark'" }} />
+        <script src={`${MD_URL}/md.js`} data-key={MD_KEY} defer />
       </head>
       <body className="min-h-screen font-sans">
         <SiteIntro />

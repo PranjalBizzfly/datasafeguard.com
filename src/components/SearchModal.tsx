@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, LayoutGrid, Search } from "lucide-react";
+import { pickText } from "@/lib/md";
+import { useSiteContent } from "./md";
 
 type Item = { path: string; title: string; group: string };
 
@@ -28,6 +30,7 @@ export function SearchModal() {
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const router = useRouter();
+  const site = useSiteContent();
 
   const show = useCallback(() => { setOpen(true); loadIndex().then(setIndex); }, []);
   const close = useCallback(() => { setOpen(false); setQ(""); setActive(0); }, []);
@@ -81,7 +84,7 @@ export function SearchModal() {
                 ref={input}
                 value={q}
                 onChange={(e) => { setQ(e.target.value); setActive(0); }}
-                placeholder="Search features, solutions, guides..."
+                placeholder={pickText(site.header?.search_placeholder, "Search features, solutions, guides...")}
                 aria-label="Search"
                 role="combobox"
                 aria-expanded="true"

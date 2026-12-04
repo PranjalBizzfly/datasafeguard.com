@@ -23,7 +23,7 @@ const COMPANY: NavGroup = { label: "Company", cols: 4, sections: [
   { title: "Partners", href: "/partners", items: [...hub("/partners"), ...pick("/affiliates", "/affiliates/join-the-affiliate-programme")] },
   { title: "Vendors", href: "/vendors", items: hub("/vendors") },
   { title: "Support & contact", href: "/support", items: pick("/support", "/support/help-centre", "/support/contact-support", "/contact/contact-sales", "/contact/media-enquiries", "/contact/partnership-enquiries", "/feedback") },
-  { title: "Ecosystem", href: "/ecosystem", items: hub("/ecosystem") },
+  { title: "Ecosystem", href: "/ecosystem", items: [...hub("/ecosystem"), { href: "/our-other-products", label: "Our Other Products" }] },
 ] };
 
 /** Header mega menu: every hub plus the key pages of each cluster. Built from content so new pages appear automatically. */

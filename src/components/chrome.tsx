@@ -10,6 +10,7 @@ import { SearchModal } from "./SearchModal";
 import { HomeLink } from "./HomeLink";
 import { LogoMark } from "./chrome-logo";
 import { MenuCloser } from "./MenuCloser";
+import { MdHeaderButtons, MdNav, MdTopbar } from "./md";
 
 export { LogoMark };
 
@@ -27,11 +28,12 @@ export { NAV };
 export function Header() {
   return (
     <header data-site-header className="sticky top-0 z-50 border-b border-hair bg-bg/80 backdrop-blur-xl backdrop-saturate-150">
+      <MdTopbar />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-sky focus:px-3 focus:py-1 focus:text-bg">Skip To Content</a>
       <div className="site-container relative flex items-center gap-4 xl:gap-8" style={{ height: 72 }}>
         <MenuCloser />
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
+        <MdNav><nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
           <HomeLink />
           {NAV.map((g) => (
             <div key={g.label} className="group">
@@ -55,13 +57,13 @@ export function Header() {
               </div>
             </div>
           ))}
-        </nav>
+        </nav></MdNav>
         <ActiveNav index={NAV_INDEX} />
         <div className="ml-auto flex items-center gap-2 xl:gap-3">
           <SearchModal />
           <ThemeToggle />
-          <Link href="/contact" className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-txt hover:text-sky 2xl:block">Contact</Link>
-          <a href={LOGIN_URL} className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full border border-hair px-5 text-sm font-semibold text-txt transition hover:border-sky/50 2xl:flex">Sign In</a>
+          <MdHeaderButtons><Link href="/contact" className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-txt hover:text-sky 2xl:block">Contact</Link>
+          <a href={LOGIN_URL} className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full border border-hair px-5 text-sm font-semibold text-txt transition hover:border-sky/50 2xl:flex">Sign In</a></MdHeaderButtons>
           <Link href="/contact/contact-sales" className="btn-fx group/cta hidden shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-sky text-sm font-semibold text-bg transition hover:bg-teal xl:flex" style={{ height: 44, paddingLeft: 20, paddingRight: 4, boxShadow: "0 0 0 4px color-mix(in srgb, var(--color-sky) 18%, transparent)" }}>
             Contact Sales
             <span className="grid shrink-0 place-items-center rounded-full bg-black/15 transition group-hover/cta:translate-x-0.5" style={{ width: 36, height: 36 }}><ArrowRight className="h-4 w-4" aria-hidden="true" /></span>

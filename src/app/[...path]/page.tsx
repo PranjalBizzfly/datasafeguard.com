@@ -4,6 +4,8 @@ import { sitePages, pageByPath, childrenOf } from "@content/company";
 import { ArticleLayout, Sections, Card } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
 import { TopicGlyph } from "@/components/visuals";
+import { MdLegalPage } from "@/components/md";
+import { LEGAL_SLUGS } from "@/lib/md";
 
 /** Company, trust, legal, deals and ecosystem pages (content/company/*), mounted at their full nested path. */
 export const dynamicParams = false;
@@ -33,7 +35,8 @@ export default async function Page({ params }: Props) {
   // Breadcrumbs: every ancestor that is itself a page, then this page.
   const crumbs = segs.map((_, i) => toPath(segs.slice(0, i + 1))).map((href) => ({ href, page: pageByPath(href) })).filter((c) => c.page).map((c) => ({ name: c.page!.title, href: c.href }));
   const kids = childrenOf(p.path);
-  return (
+  const legal = LEGAL_SLUGS[p.path];
+  const page = (
     <ArticleLayout crumbs={crumbs} eyebrow={EYEBROW[segs[0]] ?? "Data Safeguard"} h1={p.h1} intro={p.intro} related={p.related} faqs={p.faqs} toc={p.sections.map((s) => s.heading)} visual={<div className="flex justify-center"><TopicGlyph seed={p.slug} /></div>}>
       {kids.length > 0 && (
         <section className="mb-12">
@@ -46,4 +49,6 @@ export default async function Page({ params }: Props) {
       <Sections sections={p.sections} />
     </ArticleLayout>
   );
+  // Legal pages: Master Dashboard's text (or link) when it has one, else this page as written.
+  return legal ? <MdLegalPage slug={legal}>{page}</MdLegalPage> : page;
 }
